@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#00714d", "primary-fixed": "#e2dfff", "on-secondary-fixed-variant": "#005236", "on-primary": "#ffffff", "surface-container": "#efeeec", "inverse-on-surface": "#f1f1ef", "surface-container-highest": "#e3e2e0", "secondary-container": "#6cf8bb", "on-background": "#1a1c1b", "surface-container-low": "#f4f3f1", "on-tertiary-container": "#ffd4a4", "secondary-fixed-dim": "#4edea3", "error": "#ba1a1a", "on-tertiary": "#ffffff", "inverse-surface": "#2f3130", "surface-tint": "#4d44e3", "on-surface-variant": "#464555", "on-error": "#ffffff", "outline-variant": "#c7c4d8", "on-primary-fixed-variant": "#3323cc", "primary-fixed-dim": "#c3c0ff", "tertiary-fixed": "#ffddb8", "on-error-container": "#93000a", "secondary": "#006c49", "on-secondary": "#ffffff", "surface-dim": "#dadad8", "primary": "#3525cd", "surface-container-high": "#e9e8e6", "on-tertiary-fixed": "#2a1700", "tertiary-container": "#885500", "on-primary-fixed": "#0f0069", "on-tertiary-fixed-variant": "#653e00", "outline": "#777587", "background": "#faf9f7", "tertiary": "#684000", "error-container": "#ffdad6", "on-surface": "#1a1c1b", "surface-container-lowest": "#ffffff", "surface-variant": "#e3e2e0", "tertiary-fixed-dim": "#ffb95f", "secondary-fixed": "#6ffbbe", "on-secondary-fixed": "#002113", "surface": "#faf9f7", "surface-bright": "#faf9f7", "primary-container": "#4f46e5", "on-primary-container": "#dad7ff", "inverse-primary": "#c3c0ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "space-xl": "3rem", "space-md": "1.25rem", "space-xs": "0.375rem", "space-lg": "2rem", "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "margin": "2.5rem", "space-sm": "0.75rem" }, "fontFamily": { "label-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-xl": ["Plus Jakarta Sans"], "label-md": ["Inter"], "label-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-xl": ["19px", { "lineHeight": "30px", "fontWeight": "400" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(40,35,30,0.04)]"><div class="h-20 max-w-[1240px] mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="explore-events" href="#"><div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-on-primary font-headline-md text-headline-md font-bold">T</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight leading-tight">TixChain</span><span class="inline-flex items-center gap-1 text-[10px] font-label-sm font-semibold text-secondary"><span class="material-symbols-outlined text-[12px]">verified</span>Verified Authentic</span></div></a><nav class="hidden xl:flex items-center gap-1 bg-surface-container-low p-1 rounded-full" data-active-classes="bg-primary text-on-primary font-label-md rounded-full shadow-sm"><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary text-on-primary font-label-md rounded-full shadow-sm" data-path="explore-events" href="#">Explore Events</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="event-details" href="#">Event Details</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-tickets-and-pass" href="#">My Tickets &amp; Pass</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="customer-profile" href="#">Customer Profile</a></nav></div><div class="flex items-center gap-space-sm"><div class="hidden md:flex items-center bg-surface-container-lowest rounded-full px-space-sm py-1.5 shadow-[0_2px_8px_rgba(40,35,30,0.04)] focus-within:ring-2 focus-within:ring-primary/20"><span class="material-symbols-outlined text-outline text-[18px] mr-1.5">tag</span><input class="bg-transparent text-label-sm font-label-sm text-on-surface placeholder:text-outline focus:outline-none w-36 lg:w-44" placeholder="Lookup Hash 0x..." type="text"></div><a class="hidden 2xl:flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="tel:18008492273"><span class="material-symbols-outlined text-secondary text-[16px]">support_agent</span><span class="font-label-sm text-label-sm font-medium">1-800-TIX-CARE</span></a><div class="hidden sm:flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-surface-container-low"><div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div><span class="font-label-sm text-label-sm font-mono text-on-surface-variant">0x71c...49f2</span><span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-[10px] font-label-sm font-semibold text-outline">Read-Only</span></div><a class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-surface-container-lowest shadow-[0_2px_10px_rgba(40,35,30,0.06)] hover:bg-surface-container-low transition-colors" data-path="customer-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden lg:inline-block font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow -->
+<div class="relative w-full max-w-[1440px] mx-auto px-gutter">
+<div class="absolute -top-12 left-1/4 w-96 h-96 bg-primary-fixed/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-20 right-10 w-80 h-80 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. Hero Search & Filter Section -->
+<section class="pt-space-lg pb-space-md">
+<div class="flex flex-col gap-space-md">
+<!-- Editorial Micro-Headline -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold tracking-wide">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+                IMMUTABLE SMART PASS PROTOCOL
+              </span>
+<span class="text-outline text-label-sm font-label-sm tracking-wider uppercase">0% Predatory Bots</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-extrabold max-w-3xl leading-tight">
+              Genuine tickets. Real fans.<br>
+<span class="text-primary">Impossible to duplicate.</span>
+</h1>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-end">
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-full bg-surface-container-low text-primary hover:bg-surface-container-high transition-all shadow-sm font-label-md text-label-md" id="openSecurityModal">
+<span class="material-symbols-outlined text-[18px]">lock_clock</span>
+              How TixChain Protects You
+            </button>
+</div>
+</div>
+<!-- Search Bar Module -->
+<div class="w-full bg-surface-container-lowest rounded-2xl shadow-md p-space-md flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<!-- Event Query Input -->
+<div class="md:col-span-4 flex items-center gap-space-xs bg-surface-container-low rounded-xl px-space-md py-3">
+<span class="material-symbols-outlined text-outline text-[22px]">search</span>
+<div class="flex flex-col w-full min-w-0">
+<span class="text-[11px] font-label-sm text-outline uppercase tracking-wider font-semibold">Find Event, Artist, or Venue</span>
+<input class="bg-transparent text-on-surface font-body-md text-body-md focus:outline-none w-full placeholder:text-outline/70" id="searchInput" placeholder="Symphony, Electronic, Soccer..." type="text">
+</div>
+</div>
+<!-- Location Dropdown -->
+<div class="md:col-span-3 flex items-center gap-space-xs bg-surface-container-low rounded-xl px-space-md py-3 relative">
+<span class="material-symbols-outlined text-outline text-[22px]">location_on</span>
+<div class="flex flex-col w-full min-w-0">
+<span class="text-[11px] font-label-sm text-outline uppercase tracking-wider font-semibold">City or Region</span>
+<select class="bg-transparent text-on-surface font-body-md text-body-md focus:outline-none cursor-pointer w-full" id="locationSelect">
+<option value="all">All Global Hubs</option>
+<option selected="" value="nyc">New York, NY</option>
+<option value="sf">San Francisco, CA</option>
+<option value="lon">London, UK</option>
+</select>
+</div>
+</div>
+<!-- Date Range Selector -->
+<div class="md:col-span-3 flex items-center gap-space-xs bg-surface-container-low rounded-xl px-space-md py-3">
+<span class="material-symbols-outlined text-outline text-[22px]">calendar_today</span>
+<div class="flex flex-col w-full min-w-0">
+<span class="text-[11px] font-label-sm text-outline uppercase tracking-wider font-semibold">Dates</span>
+<div class="font-body-md text-body-md text-on-surface truncate cursor-pointer flex items-center justify-between">
+<span>This Weekend &amp; Beyond</span>
+<span class="material-symbols-outlined text-outline text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Search Action CTA -->
+<div class="md:col-span-2">
+<button class="w-full h-[54px] rounded-xl bg-primary hover:bg-primary/90 text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-transform">
+<span>Find Passes</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Filter Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<!-- Category Pills -->
+<div class="flex flex-wrap items-center gap-2" id="categoryChips">
+<button class="cat-pill active px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all">All Events</button>
+<button class="cat-pill px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md font-medium transition-all">Concerts</button>
+<button class="cat-pill px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md font-medium transition-all">Festivals</button>
+<button class="cat-pill px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md font-medium transition-all">Sports</button>
+<button class="cat-pill px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md font-medium transition-all">Theater</button>
+<button class="cat-pill px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md font-medium transition-all">Tech Summits</button>
+</div>
+<!-- Instant Anti-Scalp Verification Switch -->
+<label class="flex items-center gap-3 cursor-pointer p-1.5 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="verifiedOnlyToggle" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">fingerprint</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">100% Face Pass Verified Only</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Trust & Guarantee Ribbon -->
+<section class="py-space-sm mb-space-md">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">no_sim</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">Zero Scalper Bots</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Every ticket is cryptographically paired to attendee biometric Face Pass or sovereign DID before entry.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">price_check</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">Fair MSRP Resale (+10% Cap)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Smart contracts deterministically reject listings over +10% face value. Predatory price gouging is eradicated.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">credit_card</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">Fiat Rails (Zero Crypto Friction)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Pay with Apple Pay, Google Pay, or debit. Seamless gasless Polygon minting handled completely in background.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Featured Headliner Event Banner -->
+<section class="py-space-sm mb-space-lg">
+<div class="relative w-full rounded-3xl overflow-hidden bg-inverse-surface text-inverse-on-surface shadow-xl grid grid-cols-1 lg:grid-cols-12 min-h-[460px]">
+<!-- Background Imagery & Gradient Overlay -->
+<div class="lg:col-span-7 relative h-72 lg:h-auto overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="An expansive classical symphony orchestra performing on an outdoor shell stage at twilight in a lush metropolitan park. Mesmerizing purple, amber, and indigo beam light show illuminates the musicians, surrounded by a rapt audience seated on lawn blankets under soft evening stars. Modern cinematic concert photography with vibrant rim lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkOc6WR-Jx5TBIiUUMni_v8ddpjPT8HlfKSQnRk3QscqV3rTSMFsvXo-5WUdbnLyAISSnrqhr2Ee9ZOv3ZgfO0NV0msJE0JIo9CB3iMuqTFNT4IlU4NEy7WJNWfByqsf22kzGorZJniPDOWewvUuJ8irnWzU7kA47qi9BZZyMfUoLwmpGkSrOJ9B-wAVm3YQmLep5JkOIL2tAOSDtaQjLfQPUKWV_sAyS2JnKZQtAG')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-inverse-surface/40 to-inverse-surface"></div>
+<!-- Floating Status Badge -->
+<div class="absolute top-6 left-6 flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-on-surface shadow-md">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-sm text-label-sm font-bold tracking-wide uppercase">Headline Spotlight</span>
+</div>
+</div>
+<!-- Headliner Information Panel -->
+<div class="lg:col-span-5 p-space-lg lg:p-space-xl flex flex-col justify-between bg-inverse-surface">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="inline-flex items-center gap-1 text-secondary-fixed-dim font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">token</span>
+                Polygon L2 Verified Authentic
+              </span>
+<span class="text-outline-variant font-label-sm text-label-sm">• Contract 0x88f...1c</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl font-bold tracking-tight text-inverse-on-surface leading-tight">
+              Grand Symphony in the Park &amp; Light Show
+            </h2>
+<div class="mt-4 flex flex-col gap-2 font-body-md text-body-md text-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">event</span>
+<span>Saturday, August 16, 2025 • 7:30 PM EDT</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim">near_me</span>
+<span>Metropolitan Open-Air Amphitheater • Central Greensward, NYC</span>
+</div>
+</div>
+<!-- Seat Availability Ring / Meter -->
+<div class="mt-6 p-space-md rounded-2xl bg-surface-container-highest/20">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">bolt</span>
+<span class="font-label-md text-label-md text-inverse-on-surface font-semibold">High Demand Wave</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-secondary-fixed-dim">94% Reserved</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container-highest/40 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container via-secondary to-secondary-container rounded-full transition-all duration-1000" style="width: 94%"></div>
+</div>
+<div class="flex justify-between items-center mt-2 text-[12px] font-label-sm text-outline-variant">
+<span>312 Seats Unlocked</span>
+<span>Total Pool: 5,200 Passes</span>
+</div>
+</div>
+</div>
+<!-- Price & Action -->
+<div class="mt-8 pt-4 flex items-center justify-between gap-space-md">
+<div>
+<span class="text-[12px] font-label-sm uppercase tracking-wider text-outline-variant">Official Direct MSRP</span>
+<div class="font-headline-lg text-headline-lg font-bold text-inverse-on-surface">
+                $85.00 <span class="font-body-md text-body-md font-normal text-outline-variant">/ pass</span>
+</div>
+</div>
+<a class="px-space-lg py-3.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center gap-2 shadow-lg transition-all active:scale-[0.98]" data-path="event-details" href="#">
+<span>View Event &amp; Tickets</span>
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Main Event Discovery Section & Quick Filters -->
+<section class="py-space-md">
+<!-- Section Header with Sorting & Stats -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+            Curated Guaranteed Experiences
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Displaying <span class="font-semibold text-on-surface">6 active events</span> verified against duplicate minting on Polygon PoS.
+          </p>
+</div>
+<!-- Filter Controls Ribbon -->
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto">
+<!-- Availability Filter Chips -->
+<div class="flex items-center bg-surface-container-lowest p-1 rounded-xl shadow-sm text-on-surface-variant">
+<button class="status-chip active px-3 py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">All Status</button>
+<button class="status-chip px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-medium hover:text-on-surface">Low Stock</button>
+<button class="status-chip px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-medium hover:text-on-surface">Selling Fast</button>
+</div>
+<!-- Price Range Trigger Dropdown -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest pl-3 pr-8 py-2 rounded-xl font-label-md text-label-md text-on-surface shadow-sm focus:outline-none cursor-pointer">
+<option>Price: Any Range</option>
+<option>Under $100</option>
+<option>$100 - $200</option>
+<option>$200+</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-outline absolute right-2.5 top-3 pointer-events-none">unfold_more</span>
+</div>
+<!-- Sort Dropdown -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest pl-3 pr-8 py-2 rounded-xl font-label-md text-label-md text-on-surface shadow-sm focus:outline-none cursor-pointer">
+<option>Sort: Most Popular</option>
+<option>Sort: Soonest Date</option>
+<option>Sort: Lowest Price</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-outline absolute right-2.5 top-3 pointer-events-none">sort</span>
+</div>
+</div>
+</div>
+<!-- 6 Diverse High-Fidelity Event Cards (Bento/Mosaic Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 1: Aura Electronic Festival -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant outdoor Brooklyn Mirage concert at midnight. Mesmerizing neon laser beams and warm amber projections illuminate thousands of energetic attendees dancing beneath huge curved LED video screens. Warm party atmosphere with sharp cinematic depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqUEqIqq4GxVZUagMsPYzCWnwDyX6zu7SbU3CEqAgFHLIFVl80DQIErE3hH2Eb86kIApCl1tXQAbPAIHfsisjl-JrkriSxHbr2jCwvFUXXWaiU9aQVRdxEIdnimulwWpWcLt5OShrJTeeJ4LngrUFydHO5MNvVWgpr0HtgCOxAk-fsX-_BQQvtouK8iUyWEVCqIKK8iYjjE3XIiqgMpjDKTnHFPZgJb8o-G9t6ilWw')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">face</span> Face Pass Required
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                Electronic / Dance
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> July 24, 2025 • 9:00 PM</span>
+<span class="text-secondary font-semibold">0% Bots Active</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                Aura Electronic Music Festival 2025
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Brooklyn Mirage • Brooklyn, NY</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-tertiary-container font-bold">88% Sold</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$140.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 2: Global Tech Keynote -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic auditorium stage at the Javits Center with sleek modern lighting. An artificial intelligence summit keynote with holographic blue digital displays and an audience of high-level innovators listening attentively in warm ambient auditorium seating." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAydQmi4i99egsg3DmptlVShI41hxHPA-M4iPTV2nWoaCt7sn7RwFwsl3vnes4lh79G34TsGtYZDQk6rXee8ewsR1_DxwEjJFeEyw06qVGY10vSFATUv3En30stW4Xgu_JUVw7NHOMxuTO6F51KJw2yIvs6pPEuOj7lR7jb4E_LS1nGa7ucdhF2VPgAJczCFhGHiSIfGoWhcxO2LGNijVz1LcSLHk0MoAbrvLhoh0FX')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">domain_verification</span> Verified Corporate ID
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                Conference
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Sept 12-14, 2025</span>
+<span class="text-secondary font-semibold">Tier 1 Pass</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                Global Tech Keynote &amp; AI Summit
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Javits Center • Manhattan, NYC</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-secondary font-bold">62% Sold (Early Bird)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$299.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 3: Championship Finals: NYC FC vs LA -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Electrifying soccer championship match at night under brilliant sports stadium floodlights. Green grass pitch, packed grandstands waving club scarves and banners, tense goalmouth action captured with athletic dynamism and rich stadium atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhw-bM-CUtwvmq86LbGEWU2MHwPGqVemaTRHKtv9hAL7bcjlt57IHKR6wyjGI0nEctc9xl-s0z5dIPmlN7spUEVteJEpqibX93rqqVudVpi_NWS81YwwNSAQA7IH4t5SU7w7eSFOpGY4UD86oioQ_ASaoGb7B_lMAO-Qr4txx_FAIFW7WwIxxCxRfasJuCV75pCAWufBuZt3YTT8SiwXnx2VIFIKf97NsMH2y_-Di0')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-error font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span> Anti-Scalp Locked
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                MLS Sports
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Oct 04, 2025 • 6:00 PM</span>
+<span class="text-error font-semibold">Only 42 Left</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                Championship Finals: NYC FC vs LA
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Red Bull Arena • Harrison, NJ</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-error font-bold">98% Sold (Final Release)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 98%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$110.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 4: Echoes of Jazz -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Intimate candlelit jazz club with warm mahogany tables and vintage brass saxophone and double bass players performing under deep amber and warm crimson stage lights. Moody speakeasy atmosphere with subtle drink glassware reflections." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnVUm2h6Qs7R5ZlpgdHfMCwn0M_CixfyJiBK45nK3kKExgpTk3y4RBnT5htC_am21KJQTkpibbsVeWsdBehpkx2gRnWTu_ENijPA1jqWp_Ng4HVd997TZPv1CuNsSCuoMrxcJcy79FOiBeuKQIQXu5Fe6OH37XIu0xNZeSlGDUB3kL-3g2HDCDfPtuBpmXRK-n0jFKREAOYZW50n8v9LtOjtQ_SWyudDWnDN-zhn4N')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">table_restaurant</span> Intimate Reserved Table
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                Jazz &amp; Blues
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Every Friday • 11:00 PM</span>
+<span class="text-secondary font-semibold">12 Tables Left</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                Echoes of Jazz: Midnight Sessions
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Blue Note NYC • Greenwich Village, NYC</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-secondary font-bold">75% Reserved</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$65.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 5: Neon Horizon World Tour -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Massive arena stadium rock and synth concert at Madison Square Garden. Elaborate cyberpunk stage design with towering cyber-monolith LED towers, neon purple and magenta pyro flames, and an arena packed with cheering fans. Wide angle theatrical photo." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCKyU4tgjuYglZiQyq1afS7GyDGXI8k8EGoSeUNZ3fbjx2qSJ_BRDN52Ybsn047YwDjDhulpJIak3NMX2-smnjO5kMGH691m7U0S39kWh1yz95SngldXYkfGDyrAJWgPDYvN8IVc5DsmrO-zGWWEpoI7m2w8nOHRkjjSMioJidducz1K-C4g45jaeZB3LApLTTPV0QllZo0PsDzJyJX4rjd2P9HDCeu9pXV6GO1pTu')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-secondary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span> 100% Face Pass
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                Arena Rock
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Nov 18, 2025 • 8:00 PM</span>
+<span class="text-tertiary-container font-semibold">Selling Fast</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                Neon Horizon World Tour: Cyberpunk Odyssey
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Madison Square Garden • New York, NY</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-tertiary-container font-bold">91% Sold</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 91%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$175.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Card 6: The Royal Ballet -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+<div>
+<div class="relative h-56 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Elegant classical ballet performance on an ornate opera house stage with golden tier balconies and velvet curtains at Lincoln Center. Principal ballerinas in flowing white tutus suspended in graceful mid-leap beneath ethereal silver spotlights. Highly refined fine-art performance capture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDQgEA9R6jHtu8MaHeHfH3bq60-NdVcs5umRzG67qGpY9gjoXfJ8tFLAkQL11xuxLWbWt6UQYX3x2jQ-1ulfCcCboxe2CsUYZP2-nZcqFt7k6i0TLqJbZiVN-nUAIacTHVcZpnwL9vc54bMV004QMmh0e1LEPJ0FWWHswuiQJp-uDfC6nUGB-oVcOTIRLuFR7WkpXbP_MDXfuNyBa8ZRzxlpXDZmppIxqfkD5dRSsd')">
+</div>
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">shield</span> Guaranteed Authentic
+                </span>
+</div>
+<div class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm">
+                Classical &amp; Dance
+              </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-center justify-between text-outline text-[12px] font-label-sm mb-1.5">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Dec 02-10, 2025</span>
+<span class="text-secondary font-semibold">Tiered Balcony</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight group-hover:text-primary transition-colors">
+                The Royal Ballet: Swan Lake Reimagined
+              </h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">pin_drop</span>
+<span class="truncate">Lincoln Center • Upper West Side, NYC</span>
+</p>
+<!-- Capacity Fill Bar -->
+<div class="mt-4 pt-3 bg-surface-container-low/60 rounded-xl p-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface-variant">Capacity Status</span>
+<span class="text-secondary font-bold">54% Reserved</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 54%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0 flex items-center justify-between gap-space-sm">
+<div>
+<span class="text-[11px] font-label-sm uppercase tracking-wider text-outline">Fixed MSRP</span>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">$95.00</div>
+</div>
+<a class="px-space-md py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-[0.98]" data-path="event-details" href="#">
+<span>Buy Tickets</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More Footer Indicator -->
+<div class="mt-space-xl text-center flex flex-col items-center justify-center gap-space-xs">
+<p class="font-label-md text-label-md text-on-surface-variant">
+          Showing 6 of 48 total verified live experiences
+        </p>
+<button class="px-space-lg py-3 rounded-full bg-surface-container-low hover:bg-surface-container font-label-md text-label-md text-primary font-bold transition-all shadow-sm">
+          Load 12 More Safe Events
+        </button>
+</div>
+</section>
+<!-- 5. Interactive Explainer & Anti-Scalp Architecture Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200" id="securityModal">
+<div class="bg-surface-container-lowest rounded-3xl max-w-2xl w-full mx-4 p-space-lg shadow-2xl relative">
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">How TixChain Protects You</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Face ID Validation &amp; Polygon Deterministic Contracts</p>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" id="closeSecurityModal">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Architecture Breakdown -->
+<div class="flex flex-col gap-space-md mt-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px] shrink-0 mt-0.5">face</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Zero-Knowledge Face Pass</span>
+<p class="mt-1">When purchasing or claiming, a zero-knowledge cryptographic signature binds your ticket hash to your device Face ID. Only the real human attendee can generate the rotating QR code at turnstile gates.</p>
+</div>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0 mt-0.5">security</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Anti-Scalper Code Cap</span>
+<p class="mt-1">Resale prices cannot physically exceed MSRP +10%. Smart contract transactions attempting higher values are mathematically reverted by the EVM layer.</p>
+</div>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[24px] shrink-0 mt-0.5">account_balance_wallet</span>
+<div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface block">Zero Gas &amp; Direct Fiat Settlement</span>
+<p class="mt-1">All gas network fees are subsidized by event organizers via Biconomy relayers. Users transact in native USD via Apple Pay, Google Pay, or standard cards.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex justify-end">
+<button class="px-space-lg py-3 rounded-full bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md font-bold transition-all shadow-sm" id="modalGotItBtn">
+            Understood • Return to Events
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Micro-Interactions Script -->
+<script>
+    // Interactive Category Pill Filtering
+    const categoryButtons = document.querySelectorAll('.cat-pill');
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary');
+      });
+    });
+
+    // Status Filter Chip States
+    const statusButtons = document.querySelectorAll('.status-chip');
+    statusButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        statusButtons.forEach(b => {
+          b.classList.remove('bg-surface-container', 'text-on-surface');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Security Modal Toggle logic
+    const modal = document.getElementById('securityModal');
+    const openBtn = document.getElementById('openSecurityModal');
+    const closeBtn = document.getElementById('closeSecurityModal');
+    const gotItBtn = document.getElementById('modalGotItBtn');
+
+    function toggleModal(show) {
+      if (show) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        modal.classList.remove('opacity-100', 'pointer-events-auto');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleModal(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleModal(false));
+    if (gotItBtn) gotItBtn.addEventListener('click', () => toggleModal(false));
+    
+    // Close on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) toggleModal(false);
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-[1240px] mx-auto px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-lg"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold">T</div><span class="font-headline-sm text-headline-sm font-bold text-on-surface">TixChain</span></div><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Decentralized, cryptographically-sealed live event ticketing engineered to eradicate predatory scalping and counterfeits forever.</p><div class="flex items-center gap-2 text-secondary"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold">Guaranteed Non-Duplicable Pass</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">Guarantees &amp; Safety</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">shield</span>Anti-Scalp Guarantee Charter</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">gavel</span>Fair Secondary Ticketing Rules</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">lock_reset</span>Deterministic Smart Caps</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">published_with_changes</span>Auto-Refund Reserve Contract</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">On-Chain Verification</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span>CertiK Security Audit Report</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">account_tree</span>Polygon L2 Contract Explorer</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">terminal</span>Open-Source Smart Contracts</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">sync_alt</span>Gasless Relayer Health Status</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">24/7 Rapid Assistance</span><p class="font-body-md text-body-md text-on-surface-variant">Instant phone &amp; on-chain arbitration for ticket disputes at stadium gates.</p><div class="mt-2 p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1"><span class="font-label-sm text-label-sm text-outline">Gate Support Hotline</span><span class="font-headline-sm text-headline-sm font-bold text-primary">1-800-TIX-CARE</span><span class="font-label-sm text-label-sm text-secondary font-medium">Average Gate Resolution: &lt; 90s</span></div></div></div><div class="pt-space-md bg-surface-container-low/50 rounded-2xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm"><div>© 2025 TixChain Protocol Inc. Protected under Polygon PoS &amp; EVM verifiable ticket standards.</div><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="#">Fair Ticketing Terms</a><a class="hover:text-on-surface transition-colors" href="#">Zero-Bot Policy</a><a class="hover:text-on-surface transition-colors" href="#">Gas Subsidy FAQ</a></div></div></div></footer>
+
+</body></html>

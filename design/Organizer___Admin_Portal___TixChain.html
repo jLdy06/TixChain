@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>TixChain Organizer & Admin</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#885500","outline":"#777587","surface-container-high":"#e9e8e6","background":"#faf9f7","on-tertiary":"#ffffff","surface-container-highest":"#e3e2e0","on-primary-container":"#dad7ff","surface-dim":"#dadad8","on-surface":"#1a1c1b","on-tertiary-fixed":"#2a1700","on-primary-fixed":"#0f0069","outline-variant":"#c7c4d8","on-surface-variant":"#464555","inverse-on-surface":"#f1f1ef","primary-container":"#4f46e5","inverse-surface":"#2f3130","on-primary-fixed-variant":"#3323cc","on-error":"#ffffff","tertiary":"#684000","primary-fixed-dim":"#c3c0ff","tertiary-fixed-dim":"#ffb95f","on-background":"#1a1c1b","error-container":"#ffdad6","on-secondary-container":"#00714d","on-primary":"#ffffff","on-secondary-fixed":"#002113","inverse-primary":"#c3c0ff","surface-variant":"#e3e2e0","secondary-fixed-dim":"#4edea3","surface-container":"#efeeec","primary":"#3525cd","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#653e00","secondary":"#006c49","surface":"#faf9f7","secondary-container":"#6cf8bb","on-tertiary-container":"#ffd4a4","surface-container-low":"#f4f3f1","on-error-container":"#93000a","on-secondary-fixed-variant":"#005236","error":"#ba1a1a","surface-tint":"#4d44e3","secondary-fixed":"#6ffbbe","on-secondary":"#ffffff","surface-bright":"#faf9f7","primary-fixed":"#e2dfff","tertiary-fixed":"#ffddb8"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xs":"0.375rem","space-xl":"3rem","space-md":"1.25rem","space-sm":"0.75rem","space-lg":"2rem","margin-mobile":"1.25rem","gutter-mobile":"1rem",gutter:"1.5rem",margin:"2.5rem"},fontFamily:{"headline-xl":["Plus Jakarta Sans"],"body-xl":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Inter"]},fontSize:{"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-xl":["19px",{lineHeight:"30px",fontWeight:"400"}],"label-lg":["15px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"headline-xl-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"600"}],"body-lg":["17px",{lineHeight:"26px",fontWeight:"400"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"label-sm":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="space-y-6"><div><a class="flex items-center gap-3 px-3 py-2" data-path="find-events" href="#"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[20px]">confirmation_number</span></div><div><div class="font-headline-sm text-headline-sm text-on-surface">TixChain</div><div class="font-label-sm text-label-sm text-on-surface-variant">Organizer Portal</div></div></a><div class="mt-4 mx-3 px-3 py-2 bg-surface rounded-xl flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Polygon L2: Active</span></div></div><nav class="space-y-1" data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md"><a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-primary-container text-on-primary-container font-label-md text-label-md" data-path="organizer-&-admin-portal" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span>Portal Overview</a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="gate-scanner-operations" href="#"><span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>Gate Scanner & Entry</a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="event-inventory-management" href="#"><span class="material-symbols-outlined text-[20px]">event_seat</span>Tiers & Smart Caps</a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="anti-scalp-rules" href="#"><span class="material-symbols-outlined text-[20px]">gavel</span>Anti-Scalp Controls</a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md" data-path="find-events" href="#"><span class="material-symbols-outlined text-[20px]">arrow_back</span>Back to Consumer App</a></nav></div><div class="p-3 bg-surface rounded-2xl"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="leading-tight flex-1 min-w-0"><div class="font-label-md text-label-md text-on-surface font-semibold truncate">Alex Rivera</div><div class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px]">verified</span>Admin Role</div></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40"><div class="w-full px-8 h-full flex items-center justify-between"><div class="flex items-center gap-3 text-on-surface-variant font-label-sm text-label-sm"><span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-semibold"><span class="material-symbols-outlined text-[14px]">verified_user</span>Contract Verified</span><span class="hidden sm:inline">Hotline: 1-800-TIX-CARE</span></div><div class="flex items-center gap-4"><div class="px-3 py-1.5 bg-surface-container rounded-xl font-label-sm text-label-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary">account_balance_wallet</span><span>0x71C...49f2 (Read-Only)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 w-full bg-surface"><div class="flex flex-col w-full pb-16">
+<!-- Top Telemetry & Switcher Bar -->
+<section class="w-full bg-surface-container-low px-8 py-5 shadow-sm">
+<div class="max-w-[1360px] mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+<div class="flex items-center gap-4 flex-wrap">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-sm">
+<span class="w-3 h-3 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">Live Event:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Grand Symphony in the Park & Light Show</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Active Sales</span>
+</div>
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-all font-label-md text-label-md" id="openSwitchEventBtn">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+          Switch Event
+        </button>
+</div>
+<div class="flex items-center gap-3 w-full xl:w-auto justify-end flex-wrap">
+<div class="flex items-center bg-surface-container-lowest p-1 rounded-xl shadow-sm">
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all" id="roleOrgBtn">Organizer</button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="roleAdminBtn">Super Admin</button>
+</div>
+<button class="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-surface-container-highest hover:bg-outline-variant/30 text-on-surface transition-all font-label-md text-label-md" id="walletBtn">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span id="walletLabel">MetaMask (Signer Active)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-md transition-all active:scale-[0.98]" id="openCreateEventModalBtn">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+          Create New Event
+        </button>
+</div>
+</div>
+</section>
+<!-- Main Content Layout Area -->
+<div class="max-w-[1360px] mx-auto w-full px-8 pt-8 space-y-8">
+<!-- Hero / Snapshot Banner -->
+<div class="relative w-full rounded-2xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+<div class="lg:col-span-7 p-8 xl:p-10 flex flex-col justify-between">
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm tracking-wide">
+<span class="material-symbols-outlined text-[18px] text-primary">corporate_fare</span>
+              METROPOLITAN OPEN-AIR AMPHITHEATER • GATE SCANNER LINKED
+            </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Operations Command Deck</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+              Live automated token inventory, anti-scalp resale enforcement algorithms, real-time fiat-to-token bridging, and decentralized hardware gate admission monitoring.
+            </p>
+</div>
+<div class="pt-6 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+              Contract: 0x948A...F92B
+            </div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">speed</span>
+              Throughput: 84 txn/min
+            </div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">● Polygon Mainnet L2 Active</span>
+</div>
+</div>
+<div class="lg:col-span-5 relative min-h-[220px]">
+<div class="w-full h-full bg-cover bg-center" data-alt="A grand evening open-air amphitheater with dramatic symphonic stage lighting, lush green park surroundings, a warm glowing twilight crowd, and modern minimalist digital event visual installations." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBxdjCLmuGu9VgANzMyXt5V-09qHDEfw_T1ENdnC4r047cBh8D-vx7lJRWROX7FoPe7nnYFahVuzpD-2Ry3eEfxcdJ2OEGYVB3IkUAKNmr5076dKiLnOsMtBeKy-6P3t43p8H74Ds5q4MmzljMnQ-7yWmR1Nvc0m9icl-IM6ucCu1v51nbYmj5AD_YZLDA2La2SES0TvaMb-xGZuKZJb_NPMAfqxe1pwFfytPOL1qXObmlWTCBw2sch5A')"></div>
+<div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-surface-container-lowest via-transparent to-transparent"></div>
+<div class="absolute bottom-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-2 rounded-xl shadow-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">nest_cam_floodlight</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface font-semibold">Live Camera Telemetry</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Gate 1-4 Queues: Normal (0m wait)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Key Stat Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-medium">Total Gross Settlement</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">$184,250</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +14.2% today
+          </span>
+<span class="text-on-surface-variant">Cards & QRIS Settled</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-medium">Tickets Issued</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">1,842 <span class="text-body-md font-body-md text-on-surface-variant">/ 2,000</span></div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">confirmation_number</span>
+</div>
+</div>
+<div class="mt-4 pt-3">
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 92.1%"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm mt-2">
+<span class="text-primary font-semibold">92.1% Allocated</span>
+<span class="text-on-surface-variant">158 Remaining</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-medium">Turnstile Check-ins</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">0 <span class="text-body-md font-body-md text-on-surface-variant">/ 1,842</span></div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">sensor_occupied</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium">Gates open 6:00 PM</span>
+<span class="text-on-surface-variant">42 Min countdown</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-medium">Scalper Resale Violations</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">18 <span class="font-label-sm text-label-sm text-secondary font-semibold">Blocked</span></div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 100% Auto-Neutralized
+          </span>
+<span class="text-on-surface-variant">Price Cap > 10%</span>
+</div>
+</div>
+</div>
+<!-- 4. Interactive Management Panels: Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column (8 cols): Ticket Tiers & Hardware Scanner -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Ticket Tiers & Smart Inventory Management -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ticket Tiers & Smart Caps</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">On-chain mint caps, dynamic inventory pricing, and contract tier tracking.</p>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm transition-all" id="addTierBtn">
+<span class="material-symbols-outlined text-[18px]">add</span>
+              Add Tier
+            </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead>
+<tr class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low/60 rounded-xl">
+<th class="py-3 px-4 rounded-l-xl">Tier Name</th>
+<th class="py-3 px-4">Price</th>
+<th class="py-3 px-4">Sold / Cap</th>
+<th class="py-3 px-4">Allocation</th>
+<th class="py-3 px-4">Token ID</th>
+<th class="py-3 px-4 text-right rounded-r-xl">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent">
+<!-- Tier 1 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary font-bold font-label-sm text-label-sm">
+                        VIP
+                      </div>
+<div>
+<div>VIP Lawn Front Stage</div>
+<span class="font-label-sm text-label-sm text-secondary">Free Welcome Drink + Early Entry</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold text-on-surface">$175.00</td>
+<td class="py-4 px-4 text-on-surface">400 / 400 <span class="text-error font-semibold text-xs ml-1">(Sold Out)</span></td>
+<td class="py-4 px-4 w-40">
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-full rounded-full"></div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 text-right">100%</div>
+</td>
+<td class="py-4 px-4 font-label-sm text-label-sm text-on-surface-variant font-mono">#0xVIP01</td>
+<td class="py-4 px-4 text-right">
+<button class="tier-edit-btn px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all" data-cap="400" data-price="175" data-tier="VIP Lawn Front Stage">
+                      Edit Tier
+                    </button>
+</td>
+</tr>
+<!-- Tier 2 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary font-bold font-label-sm text-label-sm">
+                        STD
+                      </div>
+<div>
+<div>Standard Lawn Seating</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">General Admission Zone B</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold text-on-surface">$75.00</td>
+<td class="py-4 px-4 text-on-surface">1,042 / 1,100</td>
+<td class="py-4 px-4 w-40">
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 94.7%"></div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 text-right">94.7%</div>
+</td>
+<td class="py-4 px-4 font-label-sm text-label-sm text-on-surface-variant font-mono">#0xSTD02</td>
+<td class="py-4 px-4 text-right">
+<button class="tier-edit-btn px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all" data-cap="1100" data-price="75" data-tier="Standard Lawn Seating">
+                      Edit Tier
+                    </button>
+</td>
+</tr>
+<!-- Tier 3 -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-4 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface font-bold font-label-sm text-label-sm">
+                        FAM
+                      </div>
+<div>
+<div>Family Bundle (4 Persons)</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Includes 2 Adults & 2 Juniors</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-semibold text-on-surface">$220.00</td>
+<td class="py-4 px-4 text-on-surface">400 / 500</td>
+<td class="py-4 px-4 w-40">
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 text-right">80%</div>
+</td>
+<td class="py-4 px-4 font-label-sm text-label-sm text-on-surface-variant font-mono">#0xFAM03</td>
+<td class="py-4 px-4 text-right">
+<button class="tier-edit-btn px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all" data-cap="500" data-price="220" data-tier="Family Bundle (4 Persons)">
+                      Edit Tier
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Hardware Gate Scanner Fleet -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hardware Gate Scanner Fleet</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">4 Online</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time turnstile optics, offline-capable verification cache, and battery telemetry.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all" id="runAllSelfTestBtn">
+<span class="material-symbols-outlined text-[18px]">network_check</span>
+              Run Fleet Self-Test
+            </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Gate Terminal 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Turnstile Gate 1 (VIP)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-semibold">Online</span>
+</div>
+<div class="space-y-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Optical NFC / QR Engine:</span>
+<span class="text-on-surface font-semibold">60 FPS Active</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Device Battery:</span>
+<span class="text-secondary font-semibold">98% (Mains Powered)</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Local Hash Cache:</span>
+<span class="text-on-surface font-mono">1,842 Synced</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<button class="gate-test-btn flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface font-label-sm text-label-sm transition-all" data-gate="Gate 1">
+                  Test Buzzer & Gate
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:text-primary transition-all" title="View Terminal Logs">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+<!-- Gate Terminal 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Turnstile Gate 2 (General A)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-semibold">Online</span>
+</div>
+<div class="space-y-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Optical NFC / QR Engine:</span>
+<span class="text-on-surface font-semibold">60 FPS Active</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Device Battery:</span>
+<span class="text-secondary font-semibold">94%</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Local Hash Cache:</span>
+<span class="text-on-surface font-mono">1,842 Synced</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<button class="gate-test-btn flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface font-label-sm text-label-sm transition-all" data-gate="Gate 2">
+                  Test Buzzer & Gate
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:text-primary transition-all" title="View Terminal Logs">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+<!-- Gate Terminal 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Turnstile Gate 3 (General B)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-semibold">Online</span>
+</div>
+<div class="space-y-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Optical NFC / QR Engine:</span>
+<span class="text-on-surface font-semibold">60 FPS Active</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Device Battery:</span>
+<span class="text-secondary font-semibold">91%</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Local Hash Cache:</span>
+<span class="text-on-surface font-mono">1,842 Synced</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<button class="gate-test-btn flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface font-label-sm text-label-sm transition-all" data-gate="Gate 3">
+                  Test Buzzer & Gate
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:text-primary transition-all" title="View Terminal Logs">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+<!-- Gate Terminal 4 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Turnstile Gate 4 (Accessible)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-semibold">Online</span>
+</div>
+<div class="space-y-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Optical NFC / QR Engine:</span>
+<span class="text-on-surface font-semibold">60 FPS Active</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Device Battery:</span>
+<span class="text-secondary font-semibold">88%</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Local Hash Cache:</span>
+<span class="text-on-surface font-mono">1,842 Synced</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2">
+<button class="gate-test-btn flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface font-label-sm text-label-sm transition-all" data-gate="Gate 4">
+                  Test Buzzer & Gate
+                </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:text-primary transition-all" title="View Terminal Logs">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (4 cols): Anti-Scalper Guardrails & Quick Operations -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Anti-Scalper Secondary Market Controls Card -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-6">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">shield</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Anti-Scalper Policy</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Smart contract resale ceilings & royalty routing.</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Enforced</span>
+</div>
+<!-- Switch 1: Smart Resale Ceiling -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="pr-3">
+<div class="font-label-md text-label-md text-on-surface font-semibold">Enforce Resale Ceiling</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">+10% MSRP Maximum allowed</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="resaleToggle" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Switch 2: Creator Royalty Return -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="pr-3">
+<div class="font-label-md text-label-md text-on-surface font-semibold">Organizer Royalty Return</div>
+<div class="font-label-sm text-label-sm text-secondary font-semibold">5.0% Auto-routed on Resale</div>
+</div>
+<div class="px-3 py-1 bg-surface-container-lowest rounded-lg font-mono font-bold font-label-md text-label-md text-on-surface">
+              5.0%
+            </div>
+</div>
+<!-- Dynamic Resale Violation Stat Box -->
+<div class="p-4 rounded-xl bg-secondary-container/20 space-y-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface">
+<span class="font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">block</span> Scalper Interceptions
+              </span>
+<span class="font-bold">18 Tickets Saved</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+              Bot signatures and listings exceeding +10% MSRP were reverted on Polygon L2, releasing tickets back to verified waitlist buyers.
+            </p>
+</div>
+<button class="w-full py-3 px-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg transition-all flex items-center justify-center gap-2" id="openAntiScalpModalBtn">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+            Configure Anti-Scalp Policy
+          </button>
+</div>
+<!-- Quick Settlement Summary Card -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Fiat Settlement Channel</h3>
+<span class="material-symbols-outlined text-secondary">account_balance</span>
+</div>
+<div class="space-y-3 font-body-md text-body-md">
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-on-surface-variant">Merchant Account:</span>
+<span class="font-semibold text-on-surface">Stripe + QRIS Gateway</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-on-surface-variant">Automatic Payout Schedule:</span>
+<span class="font-semibold text-on-surface">Daily (T+1)</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container">
+<span class="text-on-surface-variant">Gas Subsidy Pool:</span>
+<span class="font-semibold text-secondary">0.42 MATIC ($0.28) / mint</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-on-surface-variant">Current Escrow Balance:</span>
+<span class="font-headline-sm text-headline-sm text-primary">$184,250.00</span>
+</div>
+</div>
+<button class="w-full py-3 px-4 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-all active:scale-[0.98]" id="payoutBtn">
+            Initiate Intermediate Settlement
+          </button>
+</div>
+</div>
+</div>
+<!-- 5. Recent Fiat Order Ledger & Ticket Hashes -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-5">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Fiat Orders & Immutable Hashes</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Live Stream</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Seamless consumer fiat checkout bridged to cryptographic Polygon NFTs.</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary w-64" id="orderSearch" placeholder="Search hash, buyer name..." type="text"/>
+</div>
+<button class="p-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" id="exportCsvBtn" title="Export Ledger CSV">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md" id="ledgerTable">
+<thead>
+<tr class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low/60 rounded-xl">
+<th class="py-3 px-4 rounded-l-xl">Buyer Name</th>
+<th class="py-3 px-4">Payment Rail</th>
+<th class="py-3 px-4">Tier / Qty</th>
+<th class="py-3 px-4">Fiat Amount</th>
+<th class="py-3 px-4">Polygon Mint Hash</th>
+<th class="py-3 px-4">Turnstile Verification</th>
+<th class="py-3 px-4 text-right rounded-r-xl">Receipt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/50">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold font-label-sm text-label-sm">
+                    EL
+                  </div>
+<span>Elena Lin</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">credit_card</span> Visa •••• 4821
+                </span>
+</td>
+<td class="py-3.5 px-4 text-on-surface">VIP Lawn (x2)</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">$350.00 USD</td>
+<td class="py-3.5 px-4 font-mono font-label-sm text-label-sm text-primary">
+<a class="hover:underline flex items-center gap-1" href="#">0x88f2...b18a <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified</span> Validated
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all view-receipt-btn" data-amount="$350.00" data-buyer="Elena Lin" data-hash="0x88f2c31049ab4e912fbb18a" data-tier="VIP Lawn (x2)">
+                  View
+                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary font-bold font-label-sm text-label-sm">
+                    MR
+                  </div>
+<span>Marcus Vance</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">qr_code_2</span> QRIS Instant Pay
+                </span>
+</td>
+<td class="py-3.5 px-4 text-on-surface">Standard Lawn (x3)</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">$225.00 USD</td>
+<td class="py-3.5 px-4 font-mono font-label-sm text-label-sm text-primary">
+<a class="hover:underline flex items-center gap-1" href="#">0x33e1...c99d <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified</span> Validated
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all view-receipt-btn" data-amount="$225.00" data-buyer="Marcus Vance" data-hash="0x33e199f7d002a21e01fc99d" data-tier="Standard Lawn (x3)">
+                  View
+                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface font-bold font-label-sm text-label-sm">
+                    SK
+                  </div>
+<span>Sarah Kim</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">credit_card</span> Mastercard •••• 9012
+                </span>
+</td>
+<td class="py-3.5 px-4 text-on-surface">Family Bundle (x1)</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">$220.00 USD</td>
+<td class="py-3.5 px-4 font-mono font-label-sm text-label-sm text-primary">
+<a class="hover:underline flex items-center gap-1" href="#">0x71a4...e440 <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified</span> Validated
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all view-receipt-btn" data-amount="$220.00" data-buyer="Sarah Kim" data-hash="0x71a4810bbaec09090fae440" data-tier="Family Bundle (x1)">
+                  View
+                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-on-surface">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary font-bold font-label-sm text-label-sm">
+                    DA
+                  </div>
+<span>Devon Adams</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm font-medium text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary">credit_card</span> Apple Pay •••• 1152
+                </span>
+</td>
+<td class="py-3.5 px-4 text-on-surface">Standard Lawn (x2)</td>
+<td class="py-3.5 px-4 font-semibold text-on-surface">$150.00 USD</td>
+<td class="py-3.5 px-4 font-mono font-label-sm text-label-sm text-primary">
+<a class="hover:underline flex items-center gap-1" href="#">0x55c9...881a <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified</span> Validated
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all view-receipt-btn" data-amount="$150.00" data-buyer="Devon Adams" data-hash="0x55c9d19a40003bba51a881a" data-tier="Standard Lawn (x2)">
+                  View
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- MODAL 1: Create New Event Dialog -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="createEventModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-2xl w-full p-8 shadow-xl max-h-[921px] overflow-y-auto space-y-6">
+<div class="flex items-center justify-between border-b border-surface-container pb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Create New On-Chain Event</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Deploy an anti-scalp ticket contract with dual fiat/crypto checkout.</p>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeCreateEventModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-4" id="createEventForm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Event Title</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" placeholder="e.g., Neon Horizon Summer Fest 2025" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Venue & Location</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" placeholder="e.g., Shoreline Amphitheatre" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Event Date & Time</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" required="" type="datetime-local"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Base General Admission Price (USD)</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" min="1" placeholder="65.00" required="" step="0.5" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Smart Resale Price Cap</label>
+<select class="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none">
+<option value="10">Max +10% MSRP (Recommended Anti-Scalp)</option>
+<option value="0">Face Value Exact (0% Markup Strict)</option>
+<option value="15">Max +15% MSRP</option>
+<option value="none">Disabled (Free Resale)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Event Poster Banner</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 text-center hover:bg-surface-container-low/50 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[36px] text-primary">add_photo_alternate</span>
+<div class="font-label-md text-label-md text-on-surface mt-2 font-semibold">Drop image here or click to browse</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Recommended 16:9 ratio (PNG, WebP up to 10MB)</div>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" id="cancelCreateEventBtn" type="button">Cancel</button>
+<button class="px-6 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-md transition-all" type="submit">Deploy Smart Contract</button>
+</div>
+</form>
+</div>
+</div>
+<!-- MODAL 2: Configure Anti-Scalp Policy Dialog -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="antiScalpModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-8 shadow-xl space-y-6">
+<div class="flex items-center justify-between border-b border-surface-container pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[26px]">gavel</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Anti-Scalp Protocol</h2>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeAntiScalpModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Secondary Price Ceiling (%)</label>
+<div class="flex items-center gap-3">
+<input class="w-full accent-primary" id="priceCeilingRange" max="25" min="0" type="range" value="10"/>
+<span class="font-headline-sm text-headline-sm text-primary w-16 text-right" id="priceCeilingVal">+10%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Smart contracts automatically revert transactions exceeding this ceiling.</p>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Organizer Royalty Split (%)</label>
+<div class="flex items-center gap-3">
+<input class="w-full accent-secondary" id="royaltyRange" max="15" min="0" type="range" value="5"/>
+<span class="font-headline-sm text-headline-sm text-secondary w-16 text-right" id="royaltyVal">5.0%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Percentage of secondary sales instantly wired to the organizer multi-sig.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low space-y-2">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+            Sybil & Bulk Purchasing Shield
+          </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+            Limits checkout to a max of 4 tickets per validated phone number & government ID hash.
+          </div>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<button class="px-5 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" id="cancelAntiScalpBtn">Dismiss</button>
+<button class="px-6 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-md transition-all" id="saveAntiScalpBtn">Update Smart Rules</button>
+</div>
+</div>
+</div>
+<!-- MODAL 3: Edit Tier Dialog -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="editTierModal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full p-6 shadow-xl space-y-5">
+<div class="flex items-center justify-between border-b border-surface-container pb-3">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTierTitle">Edit Ticket Tier</h3>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeEditTierModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Tier Name</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" id="editTierInputName" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Unit Price ($ USD)</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" id="editTierInputPrice" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Max Supply Cap</label>
+<input class="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary focus:outline-none" id="editTierInputCap" type="number"/>
+</div>
+</div>
+<div class="pt-3 flex items-center justify-end gap-2 border-t border-surface-container">
+<button class="px-4 py-2 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md" id="cancelEditTierBtn">Cancel</button>
+<button class="px-5 py-2 rounded-xl bg-primary text-on-primary font-label-md text-label-md" id="saveEditTierBtn">Save Changes</button>
+</div>
+</div>
+</div>
+<!-- POPUP / TOAST Notification -->
+<div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-container" id="toastIcon">check_circle</span>
+<span class="font-label-md text-label-md font-medium" id="toastMessage">Operation executed successfully</span>
+</div>
+<!-- Switch Event Dropdown Popup -->
+<div class="fixed top-24 left-80 z-50 bg-surface-container-lowest p-3 rounded-2xl shadow-xl hidden w-80 space-y-2 border border-surface-container-high/40" id="eventSwitchMenu">
+<div class="font-label-sm text-label-sm text-on-surface-variant px-3 py-1 uppercase tracking-wider">Select Active Production</div>
+<button class="event-option w-full text-left p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Grand Symphony Light Show</div>
+<div class="font-label-sm text-label-sm text-secondary">Active • 1,842 Sold</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">check</span>
+</button>
+<button class="event-option w-full text-left p-3 rounded-xl hover:bg-surface-container-low transition-all flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Electric Cyber-Bloom Rave</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Scheduled • Oct 14</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">chevron_right</span>
+</button>
+<button class="event-option w-full text-left p-3 rounded-xl hover:bg-surface-container-low transition-all flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md font-semibold text-on-surface">Acoustic Sunset Jazz Jam</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Completed • Sept 28</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+</button>
+</div>
+</div>
+<script>
+  // Toast Helper
+  function showToast(msg, icon = 'check_circle') {
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+    const toastIcon = document.getElementById('toastIcon');
+    if (!toast) return;
+    toastMsg.textContent = msg;
+    toastIcon.textContent = icon;
+    toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3200);
+  }
+
+  // Modals Toggles
+  const createModal = document.getElementById('createEventModal');
+  const openCreateBtn = document.getElementById('openCreateEventModalBtn');
+  const closeCreateBtn = document.getElementById('closeCreateEventModalBtn');
+  const cancelCreateBtn = document.getElementById('cancelCreateEventBtn');
+
+  openCreateBtn?.addEventListener('click', () => {
+    createModal.classList.remove('hidden');
+    createModal.classList.add('flex');
+  });
+
+  const hideCreateModal = () => {
+    createModal.classList.add('hidden');
+    createModal.classList.remove('flex');
+  };
+  closeCreateBtn?.addEventListener('click', hideCreateModal);
+  cancelCreateBtn?.addEventListener('click', hideCreateModal);
+
+  document.getElementById('createEventForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    hideCreateModal();
+    showToast('Event contract deployed to Polygon testnet successfully!', 'rocket_launch');
+  });
+
+  // Anti-Scalp Modal
+  const antiScalpModal = document.getElementById('antiScalpModal');
+  const openAntiScalpBtn = document.getElementById('openAntiScalpModalBtn');
+  const closeAntiScalpBtn = document.getElementById('closeAntiScalpModalBtn');
+  const cancelAntiScalpBtn = document.getElementById('cancelAntiScalpBtn');
+  const saveAntiScalpBtn = document.getElementById('saveAntiScalpBtn');
+
+  openAntiScalpBtn?.addEventListener('click', () => {
+    antiScalpModal.classList.remove('hidden');
+    antiScalpModal.classList.add('flex');
+  });
+
+  const hideAntiScalpModal = () => {
+    antiScalpModal.classList.add('hidden');
+    antiScalpModal.classList.remove('flex');
+  };
+  closeAntiScalpBtn?.addEventListener('click', hideAntiScalpModal);
+  cancelAntiScalpBtn?.addEventListener('click', hideAntiScalpModal);
+
+  saveAntiScalpBtn?.addEventListener('click', () => {
+    hideAntiScalpModal();
+    showToast('Smart anti-scalp resale ceilings verified on-chain', 'gavel');
+  });
+
+  // Sliders
+  const priceCeilingRange = document.getElementById('priceCeilingRange');
+  const priceCeilingVal = document.getElementById('priceCeilingVal');
+  priceCeilingRange?.addEventListener('input', (e) => {
+    priceCeilingVal.textContent = `+${e.target.value}%`;
+  });
+
+  const royaltyRange = document.getElementById('royaltyRange');
+  const royaltyVal = document.getElementById('royaltyVal');
+  royaltyRange?.addEventListener('input', (e) => {
+    royaltyVal.textContent = `${parseFloat(e.target.value).toFixed(1)}%`;
+  });
+
+  // Edit Tier Modal
+  const editTierModal = document.getElementById('editTierModal');
+  const closeEditTierBtn = document.getElementById('closeEditTierModalBtn');
+  const cancelEditTierBtn = document.getElementById('cancelEditTierBtn');
+  const saveEditTierBtn = document.getElementById('saveEditTierBtn');
+  const editTierInputName = document.getElementById('editTierInputName');
+  const editTierInputPrice = document.getElementById('editTierInputPrice');
+  const editTierInputCap = document.getElementById('editTierInputCap');
+
+  document.querySelectorAll('.tier-edit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tier = btn.getAttribute('data-tier');
+      const price = btn.getAttribute('data-price');
+      const cap = btn.getAttribute('data-cap');
+
+      document.getElementById('modalTierTitle').textContent = `Edit Tier: ${tier}`;
+      editTierInputName.value = tier;
+      editTierInputPrice.value = price;
+      editTierInputCap.value = cap;
+
+      editTierModal.classList.remove('hidden');
+      editTierModal.classList.add('flex');
+    });
+  });
+
+  const hideEditTierModal = () => {
+    editTierModal.classList.add('hidden');
+    editTierModal.classList.remove('flex');
+  };
+  closeEditTierBtn?.addEventListener('click', hideEditTierModal);
+  cancelEditTierBtn?.addEventListener('click', hideEditTierModal);
+  saveEditTierBtn?.addEventListener('click', () => {
+    hideEditTierModal();
+    showToast('Tier inventory metadata updated on smart contract', 'tune');
+  });
+
+  // Switch Event Dropdown
+  const switchEventBtn = document.getElementById('openSwitchEventBtn');
+  const eventSwitchMenu = document.getElementById('eventSwitchMenu');
+  switchEventBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    eventSwitchMenu.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('.event-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      eventSwitchMenu.classList.add('hidden');
+      showToast('Switched event workspace telemetry', 'sync');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!eventSwitchMenu?.contains(e.target) && e.target !== switchEventBtn) {
+      eventSwitchMenu?.classList.add('hidden');
+    }
+  });
+
+  // Gate Scanner Fleet Self-Test
+  document.querySelectorAll('.gate-test-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const gate = btn.getAttribute('data-gate');
+      showToast(`Pinging ${gate}... Optical shutter & buzzer verified`, 'qr_code_scanner');
+    });
+  });
+
+  document.getElementById('runAllSelfTestBtn')?.addEventListener('click', () => {
+    showToast('Running diagnostic ping across all 4 gate turnstiles: 100% Passed', 'speed');
+  });
+
+  // Role Switcher Micro-interaction
+  const roleOrgBtn = document.getElementById('roleOrgBtn');
+  const roleAdminBtn = document.getElementById('roleAdminBtn');
+
+  roleOrgBtn?.addEventListener('click', () => {
+    roleOrgBtn.className = 'px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all';
+    roleAdminBtn.className = 'px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+    showToast('Switched to Organizer View', 'badge');
+  });
+
+  roleAdminBtn?.addEventListener('click', () => {
+    roleAdminBtn.className = 'px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all';
+    roleOrgBtn.className = 'px-3.5 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all';
+    showToast('Switched to Super Admin View (Multi-Sig Controls Unlocked)', 'security');
+  });
+
+  // Wallet Connect Mock
+  document.getElementById('walletBtn')?.addEventListener('click', () => {
+    showToast('MetaMask Admin Signer 0x71C...49f2 (Gas balance: 42.8 MATIC)', 'account_balance_wallet');
+  });
+
+  // Resale Toggle
+  document.getElementById('resaleToggle')?.addEventListener('change', (e) => {
+    if (e.target.checked) {
+      showToast('Anti-scalp price ceiling is actively enforced (+10% max)', 'verified');
+    } else {
+      showToast('Warning: Resale price ceiling disabled', 'warning');
+    }
+  });
+
+  // Payout Button
+  document.getElementById('payoutBtn')?.addEventListener('click', () => {
+    showToast('ACH fiat settlement of $184,250 queued to organizer bank account', 'paid');
+  });
+
+  // Export CSV
+  document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
+    showToast('Exporting immutable order hashes to CSV...', 'file_download');
+  });
+
+  // View Receipt Modal trigger
+  document.querySelectorAll('.view-receipt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const buyer = btn.getAttribute('data-buyer');
+      const amount = btn.getAttribute('data-amount');
+      const hash = btn.getAttribute('data-hash');
+      showToast(`Audit Receipt: ${buyer} (${amount}) [Hash: ${hash}]`, 'receipt_long');
+    });
+  });
+
+  // Quick Table Search
+  document.getElementById('orderSearch')?.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('#ledgerTable tbody tr').forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(term) ? '' : 'none';
+    });
+  });
+</script></main></div></body></html>

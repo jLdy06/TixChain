@@ -1,0 +1,6 @@
+{
+  "name": "TixChain",
+  "description": "Fair-priced fiat ticketing with biometric Face Pass turnstile access, zero hidden fees, and smart anti-scalp resale protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

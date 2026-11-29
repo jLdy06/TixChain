@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#00714d", "primary-fixed": "#e2dfff", "on-secondary-fixed-variant": "#005236", "on-primary": "#ffffff", "surface-container": "#efeeec", "inverse-on-surface": "#f1f1ef", "surface-container-highest": "#e3e2e0", "secondary-container": "#6cf8bb", "on-background": "#1a1c1b", "surface-container-low": "#f4f3f1", "on-tertiary-container": "#ffd4a4", "secondary-fixed-dim": "#4edea3", "error": "#ba1a1a", "on-tertiary": "#ffffff", "inverse-surface": "#2f3130", "surface-tint": "#4d44e3", "on-surface-variant": "#464555", "on-error": "#ffffff", "outline-variant": "#c7c4d8", "on-primary-fixed-variant": "#3323cc", "primary-fixed-dim": "#c3c0ff", "tertiary-fixed": "#ffddb8", "on-error-container": "#93000a", "secondary": "#006c49", "on-secondary": "#ffffff", "surface-dim": "#dadad8", "primary": "#3525cd", "surface-container-high": "#e9e8e6", "on-tertiary-fixed": "#2a1700", "tertiary-container": "#885500", "on-primary-fixed": "#0f0069", "on-tertiary-fixed-variant": "#653e00", "outline": "#777587", "background": "#faf9f7", "tertiary": "#684000", "error-container": "#ffdad6", "on-surface": "#1a1c1b", "surface-container-lowest": "#ffffff", "surface-variant": "#e3e2e0", "tertiary-fixed-dim": "#ffb95f", "secondary-fixed": "#6ffbbe", "on-secondary-fixed": "#002113", "surface": "#faf9f7", "surface-bright": "#faf9f7", "primary-container": "#4f46e5", "on-primary-container": "#dad7ff", "inverse-primary": "#c3c0ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "space-xl": "3rem", "space-md": "1.25rem", "space-xs": "0.375rem", "space-lg": "2rem", "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "margin": "2.5rem", "space-sm": "0.75rem" }, "fontFamily": { "label-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-xl": ["Plus Jakarta Sans"], "label-md": ["Inter"], "label-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-xl": ["19px", { "lineHeight": "30px", "fontWeight": "400" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(40,35,30,0.04)]"><div class="h-20 max-w-[1240px] mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="explore-events" href="#"><div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-on-primary font-headline-md text-headline-md font-bold">T</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight leading-tight">TixChain</span><span class="inline-flex items-center gap-1 text-[10px] font-label-sm font-semibold text-secondary"><span class="material-symbols-outlined text-[12px]">verified</span>Verified Authentic</span></div></a><nav class="hidden xl:flex items-center gap-1 bg-surface-container-low p-1 rounded-full" data-active-classes="bg-primary text-on-primary font-label-md rounded-full shadow-sm"><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore-events" href="#">Explore Events</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="event-details" href="#">Event Details</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-tickets-and-pass" href="#">My Tickets &amp; Pass</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-primary text-on-primary font-label-md rounded-full shadow-sm" data-path="customer-profile" href="#">Customer Profile</a></nav></div><div class="flex items-center gap-space-sm"><div class="hidden md:flex items-center bg-surface-container-lowest rounded-full px-space-sm py-1.5 shadow-[0_2px_8px_rgba(40,35,30,0.04)] focus-within:ring-2 focus-within:ring-primary/20"><span class="material-symbols-outlined text-outline text-[18px] mr-1.5">tag</span><input class="bg-transparent text-label-sm font-label-sm text-on-surface placeholder:text-outline focus:outline-none w-36 lg:w-44" placeholder="Lookup Hash 0x..." type="text"></div><a class="hidden 2xl:flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="tel:18008492273"><span class="material-symbols-outlined text-secondary text-[16px]">support_agent</span><span class="font-label-sm text-label-sm font-medium">1-800-TIX-CARE</span></a><div class="hidden sm:flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-surface-container-low"><div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div><span class="font-label-sm text-label-sm font-mono text-on-surface-variant">0x71c...49f2</span><span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-[10px] font-label-sm font-semibold text-outline">Read-Only</span></div><a class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-surface-container-lowest shadow-[0_2px_10px_rgba(40,35,30,0.06)] hover:bg-surface-container-low transition-colors" data-path="customer-profile" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="hidden lg:inline-block font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<div class="max-w-[1240px] w-full mx-auto px-gutter py-space-lg flex flex-col gap-space-lg">
+<!-- Profile Header Banner -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg relative overflow-hidden">
+<!-- Ambient Glow Behind Header -->
+<div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md z-10">
+<div class="relative">
+<div class="w-20 h-20 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline-lg text-headline-lg font-bold shadow-md">
+            AR
+          </div>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-on-secondary w-7 h-7 rounded-full flex items-center justify-center shadow-sm" title="Verified Passholder">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Alex Rivera</h1>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+              Verified Passholder
+            </span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+              Express Ready
+            </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1 font-mono text-outline">
+              ID: <span class="text-on-surface font-semibold">TC-849204-NYC</span>
+</span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_today</span>
+              Member since Oct 2024
+            </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">confirmation_number</span>
+              Linked Passes: <strong class="text-primary font-bold">1 Active</strong> / 4 Past
+            </span>
+</div>
+</div>
+</div>
+<!-- Trust Metrics Pill Group -->
+<div class="flex items-center gap-space-sm self-stretch lg:self-auto z-10">
+<div class="bg-surface-container-low rounded-xl px-space-md py-space-sm flex items-center gap-space-sm flex-1 lg:flex-initial">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">Tier 3</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">(100%)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Anti-Bot Verified</span>
+</div>
+</div>
+<button class="bg-surface-container-low hover:bg-surface-container text-on-surface-variant rounded-xl px-space-md py-space-sm flex items-center gap-2 transition-colors" id="helpHotlineTrigger">
+<span class="material-symbols-outlined text-[20px] text-secondary">support_agent</span>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Gate Arbitration</span>
+<span class="text-[11px] text-outline leading-tight">Priority Fast-Line</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Main Grid: 2 Columns (Biometric Face Pass & Ticket Vault) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- SECTION A: Mandatory Gate Face Pass Hub (5 Cols) -->
+<section class="lg:col-span-5 flex flex-col gap-space-md bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Gate Face Pass Hub</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Autonomous touchless gate turnstile validation</p>
+</div>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+            Turnstile Express Active
+          </span>
+</div>
+<!-- Biometric Face Mesh preview terminal -->
+<div class="relative w-full aspect-video rounded-xl bg-inverse-surface overflow-hidden flex items-center justify-center">
+<!-- Terminal Scanning Grid SVG -->
+<svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="24" id="grid" patternUnits="userSpaceOnUse" width="24">
+<path d="M 24 0 L 0 0 0 24" fill="none" stroke="white" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Facial Geometry Vector Mesh -->
+<div class="relative flex items-center justify-center w-full h-full">
+<svg class="w-48 h-48 text-secondary-container animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 200 200">
+<!-- Head Silhouette Polyline -->
+<polygon fill="none" opacity="0.6" points="100,20 135,35 155,75 155,130 135,170 100,185 65,170 45,130 45,75 65,35" stroke-dasharray="3 2" stroke-width="1.2"></polygon>
+<!-- Feature Landmark Geometry -->
+<circle cx="75" cy="80" fill="currentColor" r="4"></circle>
+<circle cx="125" cy="80" fill="currentColor" r="4"></circle>
+<circle cx="100" cy="110" fill="currentColor" r="3"></circle>
+<path d="M75,80 L100,110 L125,80" opacity="0.8" stroke="currentColor" stroke-width="1"></path>
+<path d="M80,140 Q100,152 120,140" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+<path d="M60,70 Q75,65 90,70" fill="none" stroke="currentColor" stroke-width="1"></path>
+<path d="M110,70 Q125,65 140,70" fill="none" stroke="currentColor" stroke-width="1"></path>
+<polygon opacity="0.3" points="100,20 100,110 65,170" stroke="currentColor" stroke-width="0.75"></polygon>
+<polygon opacity="0.3" points="100,20 100,110 135,170" stroke="currentColor" stroke-width="0.75"></polygon>
+</svg>
+<!-- Holographic Corner Scan Markers -->
+<div class="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-secondary"></div>
+<div class="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-secondary"></div>
+<div class="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-secondary"></div>
+<div class="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-secondary"></div>
+<!-- Terminal Realtime Status Tag -->
+<div class="absolute bottom-3 left-3 bg-inverse-surface/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-mono text-secondary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+              ENCLAVE VECTOR: 0x8f2d...3a99
+            </div>
+<div class="absolute top-3 right-3 bg-inverse-surface/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-inverse-on-surface">
+              FPS: 60 | CONF: 99.8%
+            </div>
+</div>
+</div>
+<!-- Privacy & Cryptographic Guarantee Notice -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5">lock_person</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">100% Encrypted &amp; Stored Off-Chain</span>
+<p class="font-body-md text-[13px] text-on-surface-variant leading-snug">
+              Raw biometric camera photos are never saved, transferred, or stored on-chain. Only an irreversible cryptographic hash matrix is registered inside your hardware enclave.
+            </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-space-sm pt-space-xs">
+<button class="flex-1 bg-surface-container-high hover:bg-surface-container text-on-surface font-label-lg text-label-lg py-3 px-space-md rounded-xl transition-colors flex items-center justify-center gap-2" id="rescanBtn">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+            Re-scan Geometry
+          </button>
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg py-3 px-space-md rounded-xl shadow-sm transition-all flex items-center justify-center gap-2" id="simulateBtn">
+<span class="material-symbols-outlined text-[18px]">sensors</span>
+            Simulate Turnstile
+          </button>
+</div>
+<!-- Interactive Turnstile Simulation Result Panel (Hidden by default) -->
+<div class="hidden bg-secondary-container/20 rounded-xl p-space-sm flex items-center justify-between transition-all" id="simResult">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[20px]">door_front</span>
+<span class="font-label-sm text-label-sm font-semibold">Turnstile Gate 4B: PASS UNLOCKED (0.42s)</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" id="closeSimBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</section>
+<!-- SECTION B: Cryptographic Pass Vault (Active Tickets) (7 Cols) -->
+<section class="lg:col-span-7 flex flex-col gap-space-md bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">confirmation_number</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Cryptographic Pass Vault</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Single-entry non-duplicable digital tokens</p>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-primary bg-primary-fixed px-3 py-1 rounded-full">
+            1 Active Live Event
+          </span>
+</div>
+<!-- High-Fidelity Ticket Pass Component -->
+<div class="bg-surface-container-low rounded-2xl p-space-md flex flex-col gap-space-md relative overflow-hidden shadow-sm">
+<!-- Top Row: Event Artwork & Primary Details -->
+<div class="flex flex-col sm:flex-row gap-space-md items-start">
+<div class="w-full sm:w-36 h-36 rounded-xl overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vibrant night open-air symphony concert with colorful illuminated stage lights, laser projections, and glowing crowd silhouette in deep indigo and warm gold tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8h2LvbnDy0yrs1QVtLAUGgnGhC68Ot0MGj3oAdv6lwevT67kukqN_tmSj5r89l0sbSma-WoAlOlqX-aq9X-8RxJpvjF_Ifp72dqOc6BEwEoUTANIHuVMKH6hDCDQ7FtUWW4tYhj9SxUOHyca4sEds01vb-RMzSQ9lV6OTHmdUIZMmarsSP44n9SHBLVgDaU3_ID9qC51LkBEGU7_gBDCr8OXAm8Gy3ZF4jTbXVMaL">
+<div class="absolute top-2 left-2 bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface text-[10px] font-label-sm px-2 py-0.5 rounded font-mono">
+                STAGE-A
+              </div>
+</div>
+<div class="flex flex-col justify-between flex-1 gap-space-xs">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-primary font-label-sm text-label-sm font-bold uppercase tracking-wider">Live Symphony Season</span>
+<span class="font-mono text-[12px] bg-surface-container-lowest px-2 py-0.5 rounded text-outline font-semibold">
+                    #8492-SYN
+                  </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mt-0.5">
+                  Grand Symphony in the Park &amp; Light Show
+                </h3>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 py-1 font-label-sm text-label-sm">
+<div class="flex flex-col">
+<span class="text-outline text-[11px]">VENUE</span>
+<span class="font-semibold text-on-surface truncate">Metro Amphitheater</span>
+</div>
+<div class="flex flex-col">
+<span class="text-outline text-[11px]">DATE &amp; TIME</span>
+<span class="font-semibold text-on-surface">Sat, Nov 15 • 7:30 PM</span>
+</div>
+<div class="flex flex-col col-span-2 sm:col-span-1">
+<span class="text-outline text-[11px]">SEAT ASSIGNMENT</span>
+<span class="font-bold text-primary">Pavilion A • Row 4, Seat 18</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Physical Ticket Stub Notched Divider Effect -->
+<div class="relative flex items-center justify-center my-1">
+<div class="w-full border-t border-dashed border-outline-variant"></div>
+<div class="absolute -left-7 w-6 h-6 rounded-full bg-surface-container-lowest"></div>
+<div class="absolute -right-7 w-6 h-6 rounded-full bg-surface-container-lowest"></div>
+</div>
+<!-- Bottom Row: Cryptographic Proofs & Anti-Scalp Guarantee -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant bg-surface-container-lowest p-space-xs px-space-sm rounded-lg">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">token</span>
+                Polygon L2 Hash: <span class="text-on-surface font-semibold">0x9a4e9c71a39...4910283b9c71</span>
+</span>
+<span class="inline-flex items-center gap-1 text-secondary font-semibold font-label-sm">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span>
+                Deterministic Price Cap Enforced
+              </span>
+</div>
+<p class="font-body-md text-[12px] text-outline leading-tight">
+              Anti-Scalp Rule: This digital pass cannot be sold higher than face value ($85.00). Secondary transfers execute strictly through smart escrow contracts with zero bot sniping.
+            </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-space-sm pt-1">
+<button class="flex-1 bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg py-3 px-space-md rounded-xl transition-all shadow-sm flex items-center justify-center gap-2" id="openPassModalBtn">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+              Open Full Interactive Pass &amp; Fast QR
+            </button>
+<button class="sm:w-auto bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg py-3 px-space-md rounded-xl transition-colors flex items-center justify-center gap-2" id="transferPassBtn">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+              Transfer Pass
+            </button>
+</div>
+</div>
+<!-- Fast Transfer Safeguard Notice -->
+<div class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">lock_clock</span>
+<span>Transfers locked 2 hours prior to turnstile gate opening (Sat 5:30 PM).</span>
+</div>
+</section>
+</div>
+<!-- SECTION C & SECTION D: Bottom Two-Column Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- SECTION C: Connected Web3 Verification Key & Wallet Inspector (7 Cols) -->
+<section class="lg:col-span-7 flex flex-col gap-space-md bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">account_balance_wallet</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Web3 Signer &amp; Wallet Inspector</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Non-custodial proof of identity signature</p>
+</div>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-3 py-1 rounded-full font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+            Polygon L2 Connected
+          </span>
+</div>
+<!-- Signer Address Card with Copy Mechanism -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-[11px] uppercase tracking-wider">ACTIVE SIGNER HASH</span>
+<span class="font-mono text-on-surface font-bold text-[14px]">0x71C8a39d8201Fb87C4910b87c4910283b9c749f2</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors" id="copySignerBtn">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span id="copyLabel">Copy</span>
+</button>
+<a class="bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors" href="https://polygonscan.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                Explorer
+              </a>
+</div>
+</div>
+<!-- Non-Custodial Safeguard Pillars -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col gap-0.5">
+<div class="flex items-center gap-1 text-secondary font-semibold font-label-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+                Read-Only Key
+              </div>
+<p class="text-outline text-[11px]">Cannot access, drain, or sign token transactions</p>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col gap-0.5">
+<div class="flex items-center gap-1 text-secondary font-semibold font-label-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px]">local_gas_station</span>
+                Zero Gas Fees
+              </div>
+<p class="text-outline text-[11px]">Meta-transactions sponsored by TixChain Relayer</p>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col gap-0.5">
+<div class="flex items-center gap-1 text-secondary font-semibold font-label-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px]">key_off</span>
+                Zero Custody
+              </div>
+<p class="text-outline text-[11px]">Passes stay in your wallet; revocable anytime</p>
+</div>
+</div>
+</div>
+<!-- Signer Actions -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-1">
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm py-2 px-space-md rounded-lg transition-colors flex items-center gap-1.5" id="switchWalletBtn">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+              Switch Web3 Signer
+            </button>
+<button class="bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm py-2 px-space-md rounded-lg transition-colors flex items-center gap-1.5" id="viewAuditBtn">
+<span class="material-symbols-outlined text-[16px]">history</span>
+              Session Audit Logs
+            </button>
+</div>
+<span class="text-outline font-label-sm text-[12px] inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[14px]">check</span>
+            Gasless Relayer Active
+          </span>
+</div>
+</section>
+<!-- SECTION D: Saved Payment Methods & Safeguards (5 Cols) -->
+<section class="lg:col-span-5 flex flex-col gap-space-md bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">credit_card</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Payment &amp; Safeguards</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Fiat on-ramp for anti-scalp purchases</p>
+</div>
+<button class="text-primary hover:text-primary-container font-label-sm text-label-sm font-semibold flex items-center gap-0.5" id="addPaymentBtn">
+<span class="material-symbols-outlined text-[16px]">add</span>
+            Add Card
+          </button>
+</div>
+<!-- Saved Payment Cards List -->
+<div class="flex flex-col gap-2">
+<!-- Primary Card -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-7 rounded bg-primary text-on-primary font-bold text-[10px] flex items-center justify-center tracking-tighter">
+                VISA
+              </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Visa Signature •••• 8921</span>
+<span class="bg-primary text-on-primary font-label-sm text-[10px] px-1.5 py-0.5 rounded font-bold">PRIMARY</span>
+</div>
+<span class="text-outline text-[12px]">Expires 08/28 • Alex Rivera</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+</div>
+<!-- Secondary Payment: Instant Bank Direct -->
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-7 rounded bg-surface-container-highest text-on-surface font-bold text-[10px] flex items-center justify-center">
+                ACH
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Instant Bank Direct (Chase)</span>
+<span class="text-outline text-[12px]">Account ending in 4109 • Zero Surcharge</span>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Direct Support & Gate Emergency Banner -->
+<div class="mt-auto bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Gate Dispute 24/7 Hotline</span>
+<span class="text-[12px] text-outline">Direct line to turnstile supervisors: 1-800-TIX-CARE</span>
+</div>
+</div>
+<a class="bg-secondary text-on-secondary px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold hover:bg-on-secondary-container transition-colors" href="tel:18008492273">
+            Call
+          </a>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive Modal: Full Interactive Digital Pass & Fast QR -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden items-center justify-center p-4" id="ticketModal">
+<div class="bg-surface-container-lowest max-w-md w-full rounded-2xl p-space-lg shadow-xl flex flex-col gap-space-md relative overflow-hidden animate-in fade-in duration-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">Dynamic Turnstile Pass</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" id="closePassModalBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="text-center flex flex-col items-center gap-1">
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Grand Symphony Light Show</h4>
+<span class="text-outline font-label-sm text-label-sm">Metro Amphitheater • Pavilion A • Row 4, Seat 18</span>
+</div>
+<!-- Animated Refreshing QR Code Representation -->
+<div class="flex flex-col items-center justify-center p-space-md bg-surface-container-low rounded-xl relative">
+<!-- SVG Generated Scannable-Style Matrix -->
+<svg class="w-48 h-48 bg-white p-2 rounded-lg shadow-sm" fill="currentColor" viewBox="0 0 100 100">
+<!-- Position Marks -->
+<rect fill="#1a1c1b" height="25" width="25" x="5" y="5"></rect>
+<rect fill="#ffffff" height="17" width="17" x="9" y="9"></rect>
+<rect fill="#1a1c1b" height="9" width="9" x="13" y="13"></rect>
+<rect fill="#1a1c1b" height="25" width="25" x="70" y="5"></rect>
+<rect fill="#ffffff" height="17" width="17" x="74" y="9"></rect>
+<rect fill="#1a1c1b" height="9" width="9" x="78" y="13"></rect>
+<rect fill="#1a1c1b" height="25" width="25" x="5" y="70"></rect>
+<rect fill="#ffffff" height="17" width="17" x="9" y="74"></rect>
+<rect fill="#1a1c1b" height="9" width="9" x="13" y="78"></rect>
+<!-- Pseudo-Random Cryptographic Matrix Dots -->
+<rect fill="#3525cd" height="6" width="6" x="35" y="10"></rect>
+<rect fill="#1a1c1b" height="4" width="8" x="45" y="15"></rect>
+<rect fill="#1a1c1b" height="7" width="5" x="55" y="8"></rect>
+<rect fill="#1a1c1b" height="5" width="7" x="38" y="24"></rect>
+<rect fill="#1a1c1b" height="7" width="7" x="10" y="38"></rect>
+<rect fill="#3525cd" height="5" width="6" x="22" y="42"></rect>
+<rect fill="#1a1c1b" height="8" width="8" x="34" y="36"></rect>
+<rect fill="#1a1c1b" height="12" width="6" x="48" y="32"></rect>
+<rect fill="#3525cd" height="6" width="12" x="60" y="40"></rect>
+<rect fill="#1a1c1b" height="6" width="14" x="78" y="36"></rect>
+<rect fill="#1a1c1b" height="6" width="10" x="36" y="55"></rect>
+<rect fill="#3525cd" height="10" width="8" x="52" y="50"></rect>
+<rect fill="#1a1c1b" height="8" width="6" x="68" y="58"></rect>
+<rect fill="#1a1c1b" height="7" width="10" x="80" y="52"></rect>
+<rect fill="#1a1c1b" height="12" width="6" x="36" y="72"></rect>
+<rect fill="#1a1c1b" height="6" width="12" x="48" y="78"></rect>
+<rect fill="#3525cd" height="8" width="8" x="65" y="74"></rect>
+<rect fill="#1a1c1b" height="12" width="12" x="78" y="80"></rect>
+</svg>
+<!-- Dynamic Timer Pill -->
+<div class="mt-3 flex items-center gap-1.5 bg-surface-container-lowest px-3 py-1 rounded-full text-[12px] font-mono font-semibold text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+          Rotating Token in <span class="text-primary font-bold" id="countdownTimer">13s</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-1 text-[12px]">
+<div class="flex justify-between text-outline">
+<span>Holder Name</span>
+<span class="text-on-surface font-semibold">Alex Rivera</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>Facial Turnstile Mesh</span>
+<span class="text-secondary font-semibold">Linked (0x8f2d...3a99)</span>
+</div>
+<div class="flex justify-between text-outline">
+<span>Token Hash</span>
+<span class="font-mono text-on-surface">0x9a4e9c71...4910</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg py-3 rounded-xl transition-all flex items-center justify-center gap-2" id="addToWalletBtn">
+<span class="material-symbols-outlined text-[18px]">wallet</span>
+        Add to Apple / Google Wallet
+      </button>
+</div>
+</div>
+<!-- Interactive JavaScript for micro-interactions -->
+<script>
+    (function initPassProfile() {
+      // Simulate Turnstile gate unlocking
+      const simBtn = document.getElementById('simulateBtn');
+      const simResult = document.getElementById('simResult');
+      const closeSimBtn = document.getElementById('closeSimBtn');
+
+      if (simBtn && simResult && closeSimBtn) {
+        simBtn.addEventListener('click', () => {
+          simResult.classList.remove('hidden');
+          simBtn.classList.add('opacity-75');
+          simBtn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Scanning Turnstile...`;
+          setTimeout(() => {
+            simBtn.classList.remove('opacity-75');
+            simBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">sensors</span> Simulate Turnstile`;
+          }, 800);
+        });
+
+        closeSimBtn.addEventListener('click', () => {
+          simResult.classList.add('hidden');
+        });
+      }
+
+      // Re-scan button micro-state
+      const rescanBtn = document.getElementById('rescanBtn');
+      if (rescanBtn) {
+        rescanBtn.addEventListener('click', () => {
+          const original = rescanBtn.innerHTML;
+          rescanBtn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">sync</span> Recalibrating Mesh...`;
+          setTimeout(() => {
+            rescanBtn.innerHTML = `<span class="material-symbols-outlined text-[18px] text-secondary">check</span> Geometry Synced`;
+            setTimeout(() => {
+              rescanBtn.innerHTML = original;
+            }, 1800);
+          }, 1200);
+        });
+      }
+
+      // Modal Handling for Interactive Pass
+      const openModalBtn = document.getElementById('openPassModalBtn');
+      const closeModalBtn = document.getElementById('closePassModalBtn');
+      const modal = document.getElementById('ticketModal');
+
+      if (openModalBtn && closeModalBtn && modal) {
+        openModalBtn.addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      }
+
+      // Countdown rotation timer for the dynamic ticket pass
+      const countdownEl = document.getElementById('countdownTimer');
+      if (countdownEl) {
+        let count = 15;
+        setInterval(() => {
+          count--;
+          if (count <= 0) count = 15;
+          countdownEl.textContent = count + 's';
+        }, 1000);
+      }
+
+      // Copy signer hash
+      const copyBtn = document.getElementById('copySignerBtn');
+      const copyLabel = document.getElementById('copyLabel');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText('0x71C8a39d8201Fb87C4910b87c4910283b9c749f2').then(() => {
+            copyLabel.textContent = 'Copied!';
+            setTimeout(() => {
+              copyLabel.textContent = 'Copy';
+            }, 1800);
+          });
+        });
+      }
+
+      // Quick transfer pass click alert
+      const transferBtn = document.getElementById('transferPassBtn');
+      if (transferBtn) {
+        transferBtn.addEventListener('click', () => {
+          alert('Smart Contract Transfer initiated: Max capped resale ceiling is $85.00. Enter recipient Polygon address.');
+        });
+      }
+
+      // Switch wallet interactive response
+      const switchBtn = document.getElementById('switchWalletBtn');
+      if (switchBtn) {
+        switchBtn.addEventListener('click', () => {
+          alert('Requesting non-custodial EVM wallet reconnect via Web3Modal...');
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest mt-space-xl"><div class="max-w-[1240px] mx-auto px-gutter py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-lg"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold">T</div><span class="font-headline-sm text-headline-sm font-bold text-on-surface">TixChain</span></div><p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Decentralized, cryptographically-sealed live event ticketing engineered to eradicate predatory scalping and counterfeits forever.</p><div class="flex items-center gap-2 text-secondary"><span class="material-symbols-outlined text-[20px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold">Guaranteed Non-Duplicable Pass</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">Guarantees &amp; Safety</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">shield</span>Anti-Scalp Guarantee Charter</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">gavel</span>Fair Secondary Ticketing Rules</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">lock_reset</span>Deterministic Smart Caps</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">published_with_changes</span>Auto-Refund Reserve Contract</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">On-Chain Verification</span><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span>CertiK Security Audit Report</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">account_tree</span>Polygon L2 Contract Explorer</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">terminal</span>Open-Source Smart Contracts</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5" href="#"><span class="material-symbols-outlined text-[16px]">sync_alt</span>Gasless Relayer Health Status</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg font-bold text-on-surface mb-2">24/7 Rapid Assistance</span><p class="font-body-md text-body-md text-on-surface-variant">Instant phone &amp; on-chain arbitration for ticket disputes at stadium gates.</p><div class="mt-2 p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-1"><span class="font-label-sm text-label-sm text-outline">Gate Support Hotline</span><span class="font-headline-sm text-headline-sm font-bold text-primary">1-800-TIX-CARE</span><span class="font-label-sm text-label-sm text-secondary font-medium">Average Gate Resolution: &lt; 90s</span></div></div></div><div class="pt-space-md bg-surface-container-low/50 rounded-2xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-label-sm text-label-sm"><div>© 2025 TixChain Protocol Inc. Protected under Polygon PoS &amp; EVM verifiable ticket standards.</div><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="#">Fair Ticketing Terms</a><a class="hover:text-on-surface transition-colors" href="#">Zero-Bot Policy</a><a class="hover:text-on-surface transition-colors" href="#">Gas Subsidy FAQ</a></div></div></div></footer>
+
+</body></html>

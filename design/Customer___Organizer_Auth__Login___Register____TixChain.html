@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_blank" name="shell-type"><title>TixChain Authentication</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-container":"#885500","outline":"#777587","surface-container-high":"#e9e8e6","background":"#faf9f7","on-tertiary":"#ffffff","surface-container-highest":"#e3e2e0","on-primary-container":"#dad7ff","surface-dim":"#dadad8","on-surface":"#1a1c1b","on-tertiary-fixed":"#2a1700","on-primary-fixed":"#0f0069","outline-variant":"#c7c4d8","on-surface-variant":"#464555","inverse-on-surface":"#f1f1ef","primary-container":"#4f46e5","inverse-surface":"#2f3130","on-primary-fixed-variant":"#3323cc","on-error":"#ffffff","tertiary":"#684000","primary-fixed-dim":"#c3c0ff","tertiary-fixed-dim":"#ffb95f","on-background":"#1a1c1b","error-container":"#ffdad6","on-secondary-container":"#00714d","on-primary":"#ffffff","on-secondary-fixed":"#002113","inverse-primary":"#c3c0ff","surface-variant":"#e3e2e0","secondary-fixed-dim":"#4edea3","surface-container":"#efeeec","primary":"#3525cd","surface-container-lowest":"#ffffff","on-tertiary-fixed-variant":"#653e00","secondary":"#006c49","surface":"#faf9f7","secondary-container":"#6cf8bb","on-tertiary-container":"#ffd4a4","surface-container-low":"#f4f3f1","on-error-container":"#93000a","on-secondary-fixed-variant":"#005236","error":"#ba1a1a","surface-tint":"#4d44e3","secondary-fixed":"#6ffbbe","on-secondary":"#ffffff","surface-bright":"#faf9f7","primary-fixed":"#e2dfff","tertiary-fixed":"#ffddb8"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xs":"0.375rem","space-xl":"3rem","space-md":"1.25rem","space-sm":"0.75rem","space-lg":"2rem","margin-mobile":"1.25rem","gutter-mobile":"1rem",gutter:"1.5rem",margin:"2.5rem"},fontFamily:{"headline-xl":["Plus Jakarta Sans"],"body-xl":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-md":["Inter"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Inter"]},fontSize:{"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-xl":["19px",{lineHeight:"30px",fontWeight:"400"}],"label-lg":["15px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"headline-xl-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-lg-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"600"}],"body-lg":["17px",{lineHeight:"26px",fontWeight:"400"}],"body-md":["15px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"600"}],"headline-sm":["20px",{lineHeight:"28px",fontWeight:"600"}],"label-sm":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex items-center justify-center"><main class="w-full"><div class="flex flex-col w-full py-8 px-4 sm:px-6 lg:px-8 items-center justify-center relative overflow-hidden">
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-fixed opacity-40 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-40 -right-24 w-96 h-96 rounded-full bg-secondary-container opacity-30 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-surface-container opacity-50 blur-[110px] pointer-events-none"></div>
+<div class="relative w-full max-w-xl z-10 flex flex-col items-center">
+<div class="flex flex-col items-center mb-8 text-center">
+<div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-on-primary shadow-xl shadow-primary/20 mb-3 group transition-transform duration-300 hover:scale-105">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container mb-2">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="font-label-sm text-label-sm tracking-wide uppercase">Zero-Fraud Verification Node</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+        Decentralized ticketing simplified. Fast, fair, and tamper-proof access for real fans.
+      </p>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-3xl shadow-xl shadow-on-surface/[0.04] p-6 sm:p-9 transition-all duration-300">
+<div class="grid grid-cols-2 p-1.5 bg-surface-container-low rounded-2xl mb-6">
+<button class="py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 bg-surface-container-lowest text-primary shadow-sm" id="tab-login" onclick="setAuthMode('login')">
+<span class="material-symbols-outlined text-[18px]">login</span>
+          Log In
+        </button>
+<button class="py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface" id="tab-register" onclick="setAuthMode('register')">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+          Create Account
+        </button>
+</div>
+<div class="flex flex-col mb-6">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2 ml-1">
+          Select Identity Context
+        </label>
+
+</div>
+
+<form class="space-y-4" onsubmit="handleFormSubmit(event)">
+<div class="hidden flex-col" id="field-legal-name">
+<label class="font-label-md text-label-md text-on-surface mb-1.5 ml-1">
+            Full Legal Name <span class="text-primary">*</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline pointer-events-none text-[20px]">badge</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md pl-12 pr-4 py-3.5 rounded-2xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all duration-200" placeholder="As written on your Government ID" type="text">
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-1.5 ml-2">Must match your physical verification credentials at gate checkpoints.</p>
+</div>
+<div class="flex flex-col">
+<label class="font-label-md text-label-md text-on-surface mb-1.5 ml-1 flex justify-between">
+<span>Email or Mobile Phone</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Encrypted
+            </span>
+</label>
+<div class="flex gap-2">
+<select aria-label="Country dial code" class="bg-surface-container-low text-on-surface text-label-md font-label-md px-3 py-3.5 rounded-2xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all">
+<option value="+1">+1 (US/CA)</option>
+<option value="+44">+44 (UK)</option>
+<option value="+49">+49 (DE)</option>
+<option value="+33">+33 (FR)</option>
+<option value="+81">+81 (JP)</option>
+<option value="+61">+61 (AU)</option>
+</select>
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline pointer-events-none text-[20px]">mail</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md pl-12 pr-4 py-3.5 rounded-2xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all duration-200" placeholder="alex@domain.com or phone" required="" type="text">
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between mb-1.5 ml-1">
+<label class="font-label-md text-label-md text-on-surface">Secret Passphrase</label>
+<a class="font-label-sm text-label-sm text-primary hover:underline" href="javascript:void(0)">Forgot passcode?</a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-outline pointer-events-none text-[20px]">key</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md pl-12 pr-12 py-3.5 rounded-2xl outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all duration-200" id="auth-password" placeholder="••••••••••••" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute right-4 text-outline hover:text-on-surface focus:outline-none flex items-center" onclick="togglePasswordVisibility()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="hidden space-y-3 pt-1" id="register-extras">
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-surface-container-low/60 cursor-pointer select-none">
+<input checked="" class="mt-0.5 w-5 h-5 rounded-md text-primary focus:ring-primary" type="checkbox">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">face</span>
+                Enable Instant Touchless Gate Pass
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Secure biometric cryptographic hash stored purely locally on device.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-surface-container-low/60 cursor-pointer select-none">
+<input class="mt-0.5 w-5 h-5 rounded-md text-primary focus:ring-primary" required="" type="checkbox">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">
+                I agree to the <span class="text-primary underline">Fair Ticketing &amp; Anti-Scalping Charter</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Caps resale price markups strictly at 0% across verified secondary exchanges.</span>
+</div>
+</label>
+</div>
+<div class="flex items-center justify-between pt-1" id="login-options">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Remember device for 30 days</span>
+</label>
+</div>
+<button class="w-full py-4 px-6 rounded-2xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-200 active:scale-[0.99] mt-2" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+<span id="submit-btn-label">Continue with Email &amp; Password</span>
+</button>
+</form>
+<div class="relative my-7 flex items-center justify-center">
+<div class="w-full h-px bg-surface-container-highest"></div>
+<span class="absolute bg-surface-container-lowest px-3 font-label-sm text-label-sm text-outline uppercase tracking-wider text-center">
+          Or connect for instant authenticity
+        </span>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3.5 px-4 rounded-2xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-3 transition-all duration-200 active:scale-[0.99] group shadow-sm" id="metamask-btn" onclick="simulateMetaMaskConnect()" type="button">
+<svg class="w-6 h-6 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M28.4 4.3L17.7 12.3L20 7.8L28.4 4.3Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M3.6 4.3L14.2 12.4L12 7.8L3.6 4.3Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M24.4 22.8L21.4 27.4L27.6 29.1L29.3 22.8L24.4 22.8Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M2.7 22.8L4.4 29.1L10.6 27.4L7.6 22.8L2.7 22.8Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M10.2 14.1L8.5 16.7L14.7 17L14.5 10.4L10.2 14.1Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M21.8 14.1L17.4 10.4L17.2 17L23.5 16.7L21.8 14.1Z" fill="#E2761B" stroke="#E2761B" stroke-width="0.5"></path>
+<path d="M10.6 27.4L14.4 25.5L11.1 22.9L10.6 27.4Z" fill="#D7C1B3" stroke="#D7C1B3" stroke-width="0.5"></path>
+<path d="M21.4 27.4L20.8 22.9L17.6 25.5L21.4 27.4Z" fill="#D7C1B3" stroke="#D7C1B3" stroke-width="0.5"></path>
+<path d="M14.4 25.5L16 29.3L17.6 25.5L16 23.9L14.4 25.5Z" fill="#233447" stroke="#233447" stroke-width="0.5"></path>
+<path d="M27.6 29.1L21.4 27.4L24.4 22.8L27.6 29.1Z" fill="#CC621B" stroke="#CC621B" stroke-width="0.5"></path>
+<path d="M4.4 29.1L7.6 22.8L10.6 27.4L4.4 29.1Z" fill="#CC621B" stroke="#CC621B" stroke-width="0.5"></path>
+<path d="M23.5 16.7L17.2 17L17.6 25.5L20.8 22.9L24.4 22.8L23.5 16.7Z" fill="#CC621B" stroke="#CC621B" stroke-width="0.5"></path>
+<path d="M8.5 16.7L7.6 22.8L11.1 22.9L14.4 25.5L14.7 17L8.5 16.7Z" fill="#CC621B" stroke="#CC621B" stroke-width="0.5"></path>
+</svg>
+<span id="metamask-text">Verify with MetaMask Wallet</span>
+</button>
+<div class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-primary-fixed/30 text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<p class="font-label-sm text-label-sm leading-relaxed text-on-surface-variant">
+<strong class="text-on-surface font-semibold">Zero-Gas Requirement:</strong> MetaMask is strictly used for 
+            cryptographic passholder signature &amp; ticket possession checks. 
+            <span class="text-secondary font-medium">No cryptocurrency or gas tokens required.</span>
+</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col items-center text-center space-y-4 max-w-md w-full">
+<div class="flex flex-wrap items-center justify-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-label-sm text-label-sm font-medium">Zero-Knowledge Biometrics</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[18px]">lock</span>
+<span class="font-label-sm text-label-sm font-medium">256-Bit TLS Bank Grade</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-2 pt-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Need human assistance?</span>
+<a class="font-label-md text-label-md text-primary font-semibold hover:underline flex items-center gap-1" href="tel:18008492273">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+          1-800-TIX-CARE (24/7)
+        </a>
+</div>
+<div class="text-center font-label-sm text-label-sm text-outline">
+        Protected by TixChain Consensus Engine • Protocol Build v4.19-L2
+      </div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 max-w-sm bg-inverse-surface text-inverse-on-surface p-4 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-300 z-50" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]" id="toast-icon">check_circle</span>
+<div class="min-w-0">
+<p class="font-label-md text-label-md font-semibold text-inverse-on-surface" id="toast-title">Success</p>
+<p class="font-label-sm text-label-sm text-surface-container-highest" id="toast-msg">Action completed securely.</p>
+</div>
+</div>
+</div>
+<script>
+  let currentAuthMode = 'login';
+  let currentRole = 'attendee';
+
+  const roleConfigs = {
+    attendee: {
+      title: 'Attendee Portal Access',
+      desc: 'Store, transfer, and scan verified fan tickets.',
+      icon: 'local_activity'
+    },
+    organizer: {
+      title: 'Event Promoter Console',
+      desc: 'Deploy anti-scalp smart rules, royalty splits, and capacity.',
+      icon: 'festival'
+    },
+    staff: {
+      title: 'Turnstile & Gate Officer',
+      desc: 'Ultra-fast sub-second offline signature verification.',
+      icon: 'qr_code_scanner'
+    }
+  };
+
+  function setAuthMode(mode) {
+    currentAuthMode = mode;
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const fieldLegalName = document.getElementById('field-legal-name');
+    const registerExtras = document.getElementById('register-extras');
+    const loginOptions = document.getElementById('login-options');
+    const submitBtnLabel = document.getElementById('submit-btn-label');
+
+    if (mode === 'login') {
+      tabLogin.className = 'py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 bg-surface-container-lowest text-primary shadow-sm';
+      tabRegister.className = 'py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface';
+      
+      fieldLegalName.classList.add('hidden');
+      fieldLegalName.classList.remove('flex');
+      registerExtras.classList.add('hidden');
+      loginOptions.classList.remove('hidden');
+      submitBtnLabel.textContent = 'Continue with Email & Password';
+    } else {
+      tabRegister.className = 'py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 bg-surface-container-lowest text-primary shadow-sm';
+      tabLogin.className = 'py-3 px-4 rounded-xl font-label-lg text-label-lg transition-all duration-200 text-center flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface';
+
+      fieldLegalName.classList.remove('hidden');
+      fieldLegalName.classList.add('flex');
+      registerExtras.classList.remove('hidden');
+      loginOptions.classList.add('hidden');
+      submitBtnLabel.textContent = 'Create Verified TixChain Pass';
+    }
+  }
+
+  function setRole(role) {
+    currentRole = role;
+    const roles = ['attendee', 'organizer', 'staff'];
+    roles.forEach(r => {
+      const btn = document.getElementById('role-' + r);
+      if (r === role) {
+        btn.className = 'flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm';
+      } else {
+        btn.className = 'flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition-all duration-200 text-on-surface-variant hover:text-on-surface';
+      }
+    });
+
+    const info = roleConfigs[role];
+    document.getElementById('role-title').textContent = info.title;
+    document.getElementById('role-desc').textContent = info.desc;
+    document.getElementById('role-icon').textContent = info.icon;
+  }
+
+  function togglePasswordVisibility() {
+    const pwdInput = document.getElementById('auth-password');
+    const icon = document.getElementById('password-toggle-icon');
+    if (pwdInput.type === 'password') {
+      pwdInput.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      pwdInput.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function showToast(title, msg, isSuccess = true) {
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toast-title');
+    const toastMsg = document.getElementById('toast-msg');
+    const toastIcon = document.getElementById('toast-icon');
+
+    toastTitle.textContent = title;
+    toastMsg.textContent = msg;
+    toastIcon.textContent = isSuccess ? 'check_circle' : 'info';
+    toastIcon.style.color = isSuccess ? '#4EDE93' : '#FFB95F';
+
+    toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+    setTimeout(() => {
+      toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+    }, 4000);
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const actionText = currentAuthMode === 'login' ? 'Signed in successfully' : 'Account registration created';
+    showToast(actionText, `Switched into ${roleConfigs[currentRole].title} session.`);
+  }
+
+  function simulateMetaMaskConnect() {
+    const btnText = document.getElementById('metamask-text');
+    const originalText = btnText.textContent;
+    btnText.textContent = 'Requesting Signature...';
+
+    setTimeout(() => {
+      btnText.textContent = '0x71C...439B (Verified)';
+      showToast('MetaMask Signature Authenticated', 'Zero-Gas proof successfully verified by TixChain Validator node.');
+      setTimeout(() => {
+        btnText.textContent = originalText;
+      }, 5000);
+    }, 1200);
+  }
+</script></main>
+
+</body></html>
