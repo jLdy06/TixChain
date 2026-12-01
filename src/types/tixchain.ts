@@ -83,6 +83,31 @@ export interface EventItem {
   tiers: TicketTier[];
 }
 
+export type TicketChainAction =
+  | 'MINT'
+  | 'TRANSFER'
+  | 'CHECK_IN'
+  | 'WALLET_SYNC'
+  | 'SIGNED_PROOF'
+  | 'ONCHAIN_ANCHOR'
+  | 'RESALE_BLOCKED';
+
+export interface TicketChainEvent {
+  id: string;
+  action: TicketChainAction;
+  label: string;
+  actor: string;
+  details: string;
+  timestamp: string;
+  blockNumber: number;
+  network: 'Polygon Amoy' | 'Polygon PoS';
+  previousHash: string;
+  recordHash: string;
+  txHash: string;
+  signature?: string;
+  onChainConfirmed?: boolean;
+}
+
 export interface PassItem {
   id: string;
   tokenNumber: string;
@@ -102,6 +127,8 @@ export interface PassItem {
   facePassVerified: boolean;
   accessibleRequired: boolean;
   polygonTxHash: string;
+  anchoredTxHash?: string;
+  chainHistory?: TicketChainEvent[];
   pricePaid: number;
   addedToWallet: boolean;
 }

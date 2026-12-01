@@ -14,6 +14,12 @@ import {
   INITIAL_PASSES,
   INITIAL_USER,
 } from '../data/mockData';
+import { ethers } from 'ethers';
+import {
+  connectBrowserWallet,
+  createChainEvent,
+  ensurePassChainHistory,
+} from '../services/blockchainTracker';
 import {
   AuthAccount,
   EventItem,
@@ -23,6 +29,7 @@ import {
   PassItem,
   PaymentMethod,
   SavedCard,
+  TicketChainAction,
   TicketTier,
   ToastMessage,
   UserProfile,
@@ -94,6 +101,22 @@ interface TixChainContextValue {
     askingPrice: number
   ) => { ok: boolean; message: string };
   refundPass: (passId: string) => void;
+  appendPassChainEvent: (
+    passId: string,
+    params: {
+      action: TicketChainAction;
+      label: string;
+      actor: string;
+      details: string;
+      blockNumber?: number;
+      network?: 'Polygon Amoy' | 'Polygon PoS';
+      txHash?: string;
+      signature?: string;
+      onChainConfirmed?: boolean;
+      setAnchoredTxHash?: string;
+    }
+  ) => void;
+  connectLiveWallet: () => Promise<string | null>;
   enrollFacePass: (customHash?: string) => void;
   switchWalletSigner: () => void;
   addSavedCard: (card: Omit<SavedCard, 'id' | 'isDefault'>) => void;
@@ -417,11 +440,39 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
         for (let i = 0; i < qty; i++) {
           const isSecondGuest = i > 0 && !holdTogether && guestName;
           const seq = Math.floor(10000 + Math.random() * 89999);
+          const tokenNumber = `TX-${seq}-${attendeeName
+            .slice(0, 3)
+            .toUpperCase()}`;
+          const seatLabel = `Row ${String.fromCharCode(65 + (i % 4))} · Spot ${
+            12 + i
+          }`;
+          const genesisEvent = createChainEvent({
+            tokenNumber,
+            action: 'MINT',
+            label: 'Genesis Pass Minted',
+            actor: user.walletAddress,
+            details: `${tier.name} (${seatLabel}) · $${tier.price.toFixed(
+              2
+            )} USD Fiat Settled`,
+            previousHash: ethers.ZeroHash,
+          });
+          const chainHistory = [genesisEvent];
+          if (isSecondGuest) {
+            chainHistory.push(
+              createChainEvent({
+                tokenNumber,
+                action: 'TRANSFER',
+                label: 'Companion Pass Assigned',
+                actor: `${attendeeName} -> ${guestName}`,
+                details: `Zero-fee transfer to ${guestEmail || guestName}`,
+                blockNumber: genesisEvent.blockNumber + 4,
+                previousHash: genesisEvent.recordHash,
+              })
+            );
+          }
           newlyMinted.push({
             id: `pass-${Date.now()}-${tier.id}-${i}`,
-            tokenNumber: `TX-${seq}-${attendeeName
-              .slice(0, 3)
-              .toUpperCase()}`,
+            tokenNumber,
             securityCode: `#${Math.floor(1000 + Math.random() * 8999)}-${event.title
               .slice(0, 3)
               .toUpperCase()}`,
@@ -432,9 +483,7 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
             gate: accessibleSeating ? 'Gate 4 (Accessible)' : 'Gate 2 (North)',
             section: tier.sectionLabel,
             tierName: tier.name,
-            seatLabel: `Row ${String.fromCharCode(65 + (i % 4))} · Spot ${
-              12 + i
-            }`,
+            seatLabel,
             holderName: attendeeName,
             assignedGuestName: isSecondGuest ? guestName : undefined,
             assignedGuestEmail: isSecondGuest ? guestEmail : undefined,
@@ -444,7 +493,8 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
                 : 'Ready',
             facePassVerified: user.facePassEnrolled,
             accessibleRequired: accessibleSeating,
-            polygonTxHash: `0x${randomHex(16)}`,
+            polygonTxHash: genesisEvent.recordHash,
+            chainHistory,
             pricePaid: tier.price,
             addedToWallet: false,
           });
@@ -502,22 +552,90 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
     return newlyMinted;
   };
 
+  const appendPassChainEvent: TixChainContextValue['appendPassChainEvent'] = (
+    passId,
+    params
+  ) => {
+    setPasses((prev) =>
+      prev.map((p) => {
+        if (p.id !== passId) return p;
+        const history = ensurePassChainHistory(p, user.walletAddress);
+        const latest = history[history.length - 1];
+        const nextEv = createChainEvent({
+          tokenNumber: p.tokenNumber,
+          action: params.action,
+          label: params.label,
+          actor: params.actor,
+          details: params.details,
+          blockNumber:
+            params.blockNumber ?? (latest ? latest.blockNumber + 3 : 19488000),
+          network: params.network || 'Polygon Amoy',
+          previousHash: latest ? latest.recordHash : ethers.ZeroHash,
+          txHash: params.txHash,
+          signature: params.signature,
+          onChainConfirmed: params.onChainConfirmed,
+        });
+        return {
+          ...p,
+          anchoredTxHash: params.setAnchoredTxHash || p.anchoredTxHash,
+          polygonTxHash: params.setAnchoredTxHash || p.polygonTxHash,
+          chainHistory: [...history, nextEv],
+        };
+      })
+    );
+  };
+
+  const connectLiveWallet = async (): Promise<string | null> => {
+    try {
+      const connected = await connectBrowserWallet();
+      setUser((prev) => ({
+        ...prev,
+        walletAddress: connected.address,
+        walletLabel: `MetaMask (${connected.networkName})`,
+      }));
+      pushToast(
+        'MetaMask Wallet Connected',
+        `Linked ${connected.address.slice(0, 6)}...${connected.address.slice(-4)} on Chain ID ${connected.chainId}.`,
+        'success'
+      );
+      return connected.address;
+    } catch (err) {
+      pushToast(
+        'Wallet Connection Unavailable',
+        err instanceof Error ? err.message : 'Unable to connect Web3 wallet.',
+        'warning'
+      );
+      return null;
+    }
+  };
+
   const assignPassGuest = (
     passId: string,
     guestName: string,
     guestEmail: string
   ) => {
     setPasses((prev) =>
-      prev.map((p) =>
-        p.id === passId
-          ? {
-              ...p,
-              assignedGuestName: guestName,
-              assignedGuestEmail: guestEmail,
-              status: 'Transferred',
-            }
-          : p
-      )
+      prev.map((p) => {
+        if (p.id !== passId) return p;
+        const history = ensurePassChainHistory(p, user.walletAddress);
+        const latest = history[history.length - 1];
+        const nextEv = createChainEvent({
+          tokenNumber: p.tokenNumber,
+          action: 'TRANSFER',
+          label: 'Zero-Fee Pass Transfer',
+          actor: `${p.holderName} -> ${guestName}`,
+          details: `Transferred to ${guestEmail} ($0.00 fee)`,
+          blockNumber: latest ? latest.blockNumber + 5 : 19488010,
+          previousHash: latest ? latest.recordHash : ethers.ZeroHash,
+        });
+        return {
+          ...p,
+          assignedGuestName: guestName,
+          assignedGuestEmail: guestEmail,
+          status: 'Transferred',
+          chainHistory: [...history, nextEv],
+        };
+      })
     );
     pushToast(
       'Free Pass Transfer Sent',
@@ -528,7 +646,25 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
 
   const markPassAddedToWallet = (passId: string) => {
     setPasses((prev) =>
-      prev.map((p) => (p.id === passId ? { ...p, addedToWallet: true } : p))
+      prev.map((p) => {
+        if (p.id !== passId) return p;
+        const history = ensurePassChainHistory(p, user.walletAddress);
+        const latest = history[history.length - 1];
+        const nextEv = createChainEvent({
+          tokenNumber: p.tokenNumber,
+          action: 'WALLET_SYNC',
+          label: 'Mobile Wallet Enclave Synced',
+          actor: user.walletAddress,
+          details: 'Offline rotating QR & Face Pass token cached locally',
+          blockNumber: latest ? latest.blockNumber + 2 : 19488015,
+          previousHash: latest ? latest.recordHash : ethers.ZeroHash,
+        });
+        return {
+          ...p,
+          addedToWallet: true,
+          chainHistory: p.addedToWallet ? history : [...history, nextEv],
+        };
+      })
     );
     pushToast(
       'Saved to Mobile Wallet',
@@ -540,7 +676,25 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
   const markPassCheckedIn = (passId: string) => {
     const target = passes.find((p) => p.id === passId);
     setPasses((prev) =>
-      prev.map((p) => (p.id === passId ? { ...p, status: 'Checked In' } : p))
+      prev.map((p) => {
+        if (p.id !== passId) return p;
+        const history = ensurePassChainHistory(p, user.walletAddress);
+        const latest = history[history.length - 1];
+        const nextEv = createChainEvent({
+          tokenNumber: p.tokenNumber,
+          action: 'CHECK_IN',
+          label: 'Turnstile Face Pass Verified',
+          actor: p.gate,
+          details: `0.38s biometric turnstile entry at ${p.venue}`,
+          blockNumber: latest ? latest.blockNumber + 12 : 19488050,
+          previousHash: latest ? latest.recordHash : ethers.ZeroHash,
+        });
+        return {
+          ...p,
+          status: 'Checked In',
+          chainHistory: p.status === 'Checked In' ? history : [...history, nextEv],
+        };
+      })
     );
     if (target && target.status !== 'Checked In') {
       setEvents((prev) =>
@@ -574,6 +728,12 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (enforce && askingPrice > maxAllowed) {
+      appendPassChainEvent(passId, {
+        action: 'RESALE_BLOCKED',
+        label: 'Anti-Scalp Smart Shield Blocked',
+        actor: ev?.contractAddress || 'Smart Shield',
+        details: `Rejected $${askingPrice.toFixed(2)} listing (exceeds +${capPct}% max $${maxAllowed.toFixed(2)})`,
+      });
       if (ev) {
         setEvents((prev) =>
           prev.map((item) =>
@@ -1134,6 +1294,8 @@ export function TixChainProvider({ children }: { children: React.ReactNode }) {
         markPassCheckedIn,
         resellPass,
         refundPass,
+        appendPassChainEvent,
+        connectLiveWallet,
         enrollFacePass,
         switchWalletSigner,
         addSavedCard,

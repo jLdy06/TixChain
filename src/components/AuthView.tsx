@@ -186,17 +186,19 @@ export const AuthView: React.FC = () => {
                 </span>
               </button>
             </div>
-            {/* 4-bar password strength meter */}
-            <div className="grid grid-cols-4 gap-1.5 mt-2">
-              {[0, 1, 2, 3].map((idx) => (
-                <div
-                  key={idx}
-                  className={`h-1.5 rounded-full transition-colors ${
-                    idx < strengthScore ? 'bg-[#006c49]' : 'bg-[#e9e8e6]'
-                  }`}
-                />
-              ))}
-            </div>
+            {/* 4-bar password strength meter (registration only) */}
+            {mode === 'register' && (
+              <div className="grid grid-cols-4 gap-1.5 mt-2">
+                {[0, 1, 2, 3].map((idx) => (
+                  <div
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-colors ${
+                      idx < strengthScore ? 'bg-[#006c49]' : 'bg-[#e9e8e6]'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           {mode === 'register' && (

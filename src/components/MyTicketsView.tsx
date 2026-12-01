@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTixChain } from '../context/TixChainContext';
 import { PassItem } from '../types/tixchain';
+import { BlockchainTrackerPanel } from './BlockchainTrackerPanel';
 import { DynamicQRCode } from './DynamicQRCode';
 
 export const MyTicketsView: React.FC = () => {
@@ -523,6 +524,8 @@ export const MyTicketsView: React.FC = () => {
           </div>
         </div>
       )}
+
+      {activePass && <BlockchainTrackerPanel pass={activePass} />}
 
       {/* Free Friend Transfer Modal */}
       {transferTarget && (
