@@ -3,15 +3,11 @@ export type ViewRoute =
   | 'details'
   | 'checkout'
   | 'my-tickets'
+  | 'transactions'
   | 'profile'
   | 'organizer'
+  | 'gate-staff'
   | 'auth';
-
-export type OrganizerSection =
-  | 'overview'
-  | 'gates'
-  | 'tiers'
-  | 'anti-scalp';
 
 export type EventCategory =
   | 'All'
@@ -21,9 +17,11 @@ export type EventCategory =
   | 'Sports & Games'
   | 'Festivals & Tech';
 
-export type PaymentMethod = 'cc' | 'qris' | 'debit';
+export type PaymentMethod = 'cc' | 'qris' | 'bank';
 
-export type UserRole = 'attendee' | 'organizer' | 'admin';
+export type UserRole = 'customer' | 'organizer' | 'gate_staff';
+
+export type TicketStatus = 'Valid' | 'Used';
 
 export interface AuthAccount {
   id: string;
@@ -31,7 +29,10 @@ export interface AuthAccount {
   email: string;
   password: string;
   role: UserRole;
-  memberId: string;
+  walletAddress: string;
+  faceEnrolled: boolean;
+  faceTemplateRef?: string;
+  avatarUrl?: string;
 }
 
 export interface TicketTier {
@@ -42,9 +43,6 @@ export interface TicketTier {
   price: number;
   sold: number;
   cap: number;
-  tokenId: string;
-  color: 'primary' | 'secondary' | 'tertiary';
-  perks: string;
   sectionLabel: string;
   popular?: boolean;
 }
@@ -56,132 +54,89 @@ export interface EventItem {
   category: Exclude<EventCategory, 'All'>;
   dateLabel: string;
   doorsTime: string;
-  performanceTime: string;
   venue: string;
   city: string;
   address: string;
   imageUrl?: string;
   svgTheme?: 'ballet' | 'family-fest';
   featured?: boolean;
-  facePassMandatory: boolean;
-  resaleCapPercent: number;
-  royaltyPercent: number;
-  enforceCeiling: boolean;
-  contractAddress: string;
-  grossSettlement: number;
+  published: boolean;
+  faceRequired: boolean;
+  organizerEmail: string;
   totalIssued: number;
   totalCapacity: number;
   checkIns: number;
-  scalperBlocked: number;
-  status: 'Active Sales' | 'Selling Fast' | 'Limited Capacity' | 'Upcoming';
-  conductorOrHeadliner: string;
-  lineup: Array<{
-    name: string;
-    role: string;
-    initials: string;
-  }>;
+  grossSales: number;
+  status: 'Published' | 'Draft';
   tiers: TicketTier[];
-}
-
-export type TicketChainAction =
-  | 'MINT'
-  | 'TRANSFER'
-  | 'CHECK_IN'
-  | 'WALLET_SYNC'
-  | 'SIGNED_PROOF'
-  | 'ONCHAIN_ANCHOR'
-  | 'RESALE_BLOCKED';
-
-export interface TicketChainEvent {
-  id: string;
-  action: TicketChainAction;
-  label: string;
-  actor: string;
-  details: string;
-  timestamp: string;
-  blockNumber: number;
-  network: 'Polygon Amoy' | 'Polygon PoS';
-  previousHash: string;
-  recordHash: string;
-  txHash: string;
-  signature?: string;
-  onChainConfirmed?: boolean;
 }
 
 export interface PassItem {
   id: string;
-  tokenNumber: string;
-  securityCode: string;
+  ticketId: string;
   eventId: string;
   eventTitle: string;
   eventDate: string;
   venue: string;
-  gate: string;
   section: string;
   tierName: string;
   seatLabel: string;
   holderName: string;
-  assignedGuestName?: string;
-  assignedGuestEmail?: string;
-  status: 'Ready' | 'Checked In' | 'Transferred' | 'Unassigned Guest';
-  facePassVerified: boolean;
-  accessibleRequired: boolean;
-  polygonTxHash: string;
-  anchoredTxHash?: string;
-  chainHistory?: TicketChainEvent[];
+  ownerEmail: string;
+  ownerWallet: string;
+  status: TicketStatus;
   pricePaid: number;
-  addedToWallet: boolean;
+  txHash: string;
+  transferredFrom?: string;
+  usedAt?: string;
+}
+
+export interface TransactionRecord {
+  id: string;
+  userEmail: string;
+  type: 'Purchase' | 'Transfer' | 'Check-In';
+  ticketId: string;
+  eventTitle: string;
+  amountUsd: number;
+  paymentMethod: string;
+  txHash: string;
+  timestamp: string;
+  details: string;
 }
 
 export interface OrderRecord {
   id: string;
   buyerName: string;
-  initials: string;
-  paymentRail: string;
+  paymentMethod: string;
   tierSummary: string;
-  fiatAmount: number;
-  mintHash: string;
-  verificationStatus: 'Validated' | 'Pending';
+  amountUsd: number;
+  txHash: string;
   timestamp: string;
   eventId: string;
 }
 
-export interface GateTerminal {
+export interface GateCheckInLog {
   id: string;
-  name: string;
-  zone: string;
-  status: 'Online' | 'Self-Testing' | 'Offline';
-  fps: number;
-  battery: number;
-  mainsPowered?: boolean;
-  cachedHashes: number;
-  lastHeartbeat: string;
-  logs: string[];
-}
-
-export interface SavedCard {
-  id: string;
-  brand: 'Visa' | 'Mastercard' | 'Amex';
-  last4: string;
-  expiry: string;
-  isDefault: boolean;
+  ticketId: string;
+  eventId: string;
+  visitorName: string;
+  result: 'Approved' | 'Rejected';
+  reason: string;
+  txHash?: string;
+  timestamp: string;
 }
 
 export interface UserProfile {
   name: string;
   email: string;
   phone: string;
-  memberId: string;
-  memberSince: string;
   role: UserRole;
   signedIn: boolean;
-  facePassEnrolled: boolean;
-  biometricHash: string;
+  faceEnrolled: boolean;
+  faceTemplateRef: string;
   walletAddress: string;
   walletLabel: string;
-  trustScore: number;
   avatarUrl: string;
-  savedCards: SavedCard[];
 }
 
 export interface ToastMessage {

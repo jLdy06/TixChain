@@ -1,0 +1,392 @@
+// Auto-generated from contracts/TixChainTicket.sol using solc 0.9.0+commit.e1c1dafd.Emscripten.clang
+export const TIXCHAIN_CONTRACT_NAME = 'TixChainTicket';
+export const TIXCHAIN_COMPILER_VERSION = "0.9.0+commit.e1c1dafd.Emscripten.clang";
+export const TIXCHAIN_CONTRACT_ABI = [
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      }
+    ],
+    "name": "EventAlreadyExists",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      }
+    ],
+    "name": "EventNotFound",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "InvalidRecipient",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      }
+    ],
+    "name": "TicketAlreadyExists",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      }
+    ],
+    "name": "TicketAlreadyUsed",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      }
+    ],
+    "name": "TicketNotFound",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "eventKey",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "organizer",
+        "type": "address"
+      }
+    ],
+    "name": "EventCreated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "ticketKey",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "ticketType",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "faceValueCents",
+        "type": "uint256"
+      }
+    ],
+    "name": "TicketMinted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "ticketKey",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "from",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      }
+    ],
+    "name": "TicketTransferred",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "ticketKey",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "verifiedBy",
+        "type": "address"
+      }
+    ],
+    "name": "TicketUsed",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      }
+    ],
+    "name": "createEvent",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "value",
+        "type": "string"
+      }
+    ],
+    "name": "getKey",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      }
+    ],
+    "name": "markAsUsed",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "ticketType",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "faceValueCents",
+        "type": "uint256"
+      }
+    ],
+    "name": "mintTicket",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "platformAdmin",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalEvents",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalMinted",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      }
+    ],
+    "name": "transferTicket",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "ticketId",
+        "type": "string"
+      }
+    ],
+    "name": "verifyTicket",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "exists",
+        "type": "bool"
+      },
+      {
+        "internalType": "string",
+        "name": "eventId",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "owner",
+        "type": "address"
+      },
+      {
+        "internalType": "string",
+        "name": "ticketType",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "faceValueCents",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint8",
+        "name": "status",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint256",
+        "name": "transferCount",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+];
+export const TIXCHAIN_CONTRACT_BYTECODE = "0x60a0604052348015600e575f5ffd5b5033608052608051610fae61002a5f395f60f60152610fae5ff3fe608060405234801561000f575f5ffd5b5060043610610090575f3560e01c8063cdcd7fb511610063578063cdcd7fb5146100f1578063d1848a6c14610130578063d37aec9214610143578063e204ddb114610156578063f4b96cb01461016b575f5ffd5b80639bc2bc7114610094578063a2309ff8146100ba578063ba870686146100c3578063c1fb5370146100cb575b5f5ffd5b6100a76100a2366004610a18565b61017e565b6040519081526020015b60405180910390f35b6100a760015481565b6100a75f5481565b6100de6100d9366004610a18565b6102b5565b6040516100b19796959493929190610a85565b6101187f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100b1565b6100a761013e366004610ae3565b610486565b6100a7610151366004610b9e565b610724565b610169610164366004610a18565b610753565b005b610169610179366004610c51565b610860565b5f5f6101be84848080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b5f8181526002602052604090205490915060ff16156101fd578383604051633b91a0a360e01b81526004016101f4929190610cd7565b60405180910390fd5b60408051808201825260018082523360208084019182525f86815260029091529384209251835491516001600160a81b0319909216901515610100600160a81b031916176101006001600160a01b03909216919091021790915581549091908190610269908490610cf2565b9091555050604051339082907f53b3ab9754b3e01e5b60cc6d7aea8161a4a200072c93c7d241bc7705d90e802d906102a49088908890610cd7565b60405180910390a390505b92915050565b5f60605f60605f5f5f5f60035f6103008c8c8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b815260208101919091526040015f20805460028201546004830154600584015493945060ff928316936001808701946001600160a01b0390941693600388019392169081111561035257610352610d11565b866006015485805461036390610d25565b80601f016020809104026020016040519081016040528092919081815260200182805461038f90610d25565b80156103da5780601f106103b1576101008083540402835291602001916103da565b820191905f5260205f20905b8154815290600101906020018083116103bd57829003601f168201915b505050505095508380546103ed90610d25565b80601f016020809104026020016040519081016040528092919081815260200182805461041990610d25565b80156104645780601f1061043b57610100808354040283529160200191610464565b820191905f5260205f20905b81548152906001019060200180831161044757829003601f168201915b5050505050935097509750975097509750975097505092959891949750929550565b5f5f6104c687878080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b5f8181526002602052604090205490915060ff166104fb57868660405163772c688960e01b81526004016101f4929190610cd7565b5f61053a8a8a8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b5f8181526003602052604090205490915060ff1615610570578989604051632604ab7d60e01b81526004016101f4929190610cd7565b6040518060e0016040528060011515815260200189898080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920191909152505050908252503360208083019190915260408051601f8a0183900483028101830182528981529201919089908990819084018382808284375f9201829052509385525050506020820187905260409091019081525f602091820181905283815260038252604090208251815460ff191690151517815590820151600182019061063f9082610db4565b5060408201516002820180546001600160a01b0319166001600160a01b039092169190911790556060820151600382019061067a9082610db4565b506080820151600482015560a082015160058201805460ff1916600183818111156106a7576106a7610d11565b021790555060c082015181600601559050506001805f8282546106ca9190610cf2565b9091555050604051339082907ff536653f4cf9797a5aa7a4090dfd4857b2802004e2b4b4fa2e07a49b47ac1a6c9061070f908e908e908e908e908e908e908e90610e73565b60405180910390a39998505050505050505050565b5f816040516020016107369190610ec3565b604051602081830303815290604052805190602001209050919050565b5f61079283838080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b5f81815260036020526040902080549192509060ff166107c957838360405163204e59d160e11b81526004016101f4929190610cd7565b6001600582015460ff1660018111156107e4576107e4610d11565b03610806578383604051637a6bd02d60e11b81526004016101f4929190610cd7565b60058101805460ff19166001908117909155604051339184917f90e452d66e6ba45fca30883f649d20f0221f3723e82bead086aba939389c26a291610852918991899190880190610ed9565b60405180910390a350505050565b6001600160a01b03811661088757604051634e46966960e11b815260040160405180910390fd5b5f6108c684848080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525061072492505050565b5f81815260036020526040902080549192509060ff166108fd57848460405163204e59d160e11b81526004016101f4929190610cd7565b6001600582015460ff16600181111561091857610918610d11565b0361093a578484604051637a6bd02d60e11b81526004016101f4929190610cd7565b6002810180546001600160a01b038581166001600160a01b03198316179092556006830180549290911691600191905f90610976908490610cf2565b92505081905550836001600160a01b0316816001600160a01b0316847fdac44f7b8d0efebb5f698a513afbe41317296da916c3d09cebc1acd9738ee16b89896040516109c3929190610cd7565b60405180910390a4505050505050565b5f5f83601f8401126109e3575f5ffd5b50813567ffffffffffffffff8111156109fa575f5ffd5b602083019150836020828501011115610a11575f5ffd5b9250929050565b5f5f60208385031215610a29575f5ffd5b823567ffffffffffffffff811115610a3f575f5ffd5b610a4b858286016109d3565b90969095509350505050565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b871515815260e060208201525f610a9f60e0830189610a57565b6001600160a01b03881660408401528281036060840152610ac08188610a57565b6080840196909652505060ff9290921660a083015260c090910152949350505050565b5f5f5f5f5f5f5f6080888a031215610af9575f5ffd5b873567ffffffffffffffff811115610b0f575f5ffd5b610b1b8a828b016109d3565b909850965050602088013567ffffffffffffffff811115610b3a575f5ffd5b610b468a828b016109d3565b909650945050604088013567ffffffffffffffff811115610b65575f5ffd5b610b718a828b016109d3565b989b979a50959894979596606090950135949350505050565b634e487b7160e01b5f52604160045260245ffd5b5f60208284031215610bae575f5ffd5b813567ffffffffffffffff811115610bc4575f5ffd5b8201601f81018413610bd4575f5ffd5b803567ffffffffffffffff811115610bee57610bee610b8a565b604051601f8201601f19908116603f0116810167ffffffffffffffff81118282101715610c1d57610c1d610b8a565b604052818152828201602001861015610c34575f5ffd5b816020840160208301375f91810160200191909152949350505050565b5f5f5f60408486031215610c63575f5ffd5b833567ffffffffffffffff811115610c79575f5ffd5b610c85868287016109d3565b90945092505060208401356001600160a01b0381168114610ca4575f5ffd5b809150509250925092565b81835281816020850137505f828201602090810191909152601f909101601f19169091010190565b602081525f610cea602083018486610caf565b949350505050565b808201808211156102af57634e487b7160e01b5f52601160045260245ffd5b634e487b7160e01b5f52602160045260245ffd5b600181811c90821680610d3957607f821691505b602082108103610d5757634e487b7160e01b5f52602260045260245ffd5b50919050565b601f821115610daf5782821115610daf57805f5260205f20601f840160051c6020851015610d8857505f5b90810190601f840160051c035f5b81811015610dab575f83820155600101610d96565b5050505b505050565b815167ffffffffffffffff811115610dce57610dce610b8a565b610de281610ddc8454610d25565b84610d5d565b6020601f821160018114610e14575f8315610dfd5750848201515b5f19600385901b1c1916600184901b178455610e6c565b5f84815260208120601f198516915b82811015610e435787850151825560209485019460019092019101610e23565b5084821015610e6057868401515f19600387901b60f8161c191681555b505060018360011b0184555b5050505050565b608081525f610e8660808301898b610caf565b8281036020840152610e9981888a610caf565b90508281036040840152610eae818688610caf565b91505082606083015298975050505050505050565b5f82518060208501845e5f920191825250919050565b604081525f610eec604083018587610caf565b82810360208401525f8454610f0081610d25565b808452600182168015610f1a5760018114610f3657610f6a565b60ff1983166020860152602082151560051b8601019350610f6a565b875f5260205f205f5b83811015610f6157815460208289010152600182019150602081019050610f3f565b86016020019450505b50919897505050505050505056fea264697066735822122087f2609920d328b19b887ef8917297ad60b175bc21f7b90155d36dd5f35cc53564736f6c63430009000033";

@@ -67,10 +67,6 @@
     scroll-behavior: smooth;
   }
 
-  html.large-print {
-    font-size: 112.5%;
-  }
-
   body {
     margin: 0;
     padding: 0;
@@ -90,29 +86,4 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-@keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(350%);
-  }
-}
-
-.animate-scanline {
-  animation: scanline 2.4s ease-in-out infinite;
-}
-
-@media print {
-  header,
-  footer,
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
 }

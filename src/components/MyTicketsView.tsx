@@ -1,560 +1,423 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTixChain } from '../context/TixChainContext';
+import {
+  ContractSummary,
+  fetchContractSummary,
+  lookupTransactionOnChain,
+  OnChainTxLookup,
+  VerifiedTicketChainData,
+  verifyTicketOnChain,
+} from '../services/blockchainTracker';
 import { PassItem } from '../types/tixchain';
-import { BlockchainTrackerPanel } from './BlockchainTrackerPanel';
-import { DynamicQRCode } from './DynamicQRCode';
+import { DynamicQRCode } from './TicketMedia';
 
-export const MyTicketsView: React.FC = () => {
-  const {
-    passes,
-    events,
-    user,
-    assignPassGuest,
-    markPassAddedToWallet,
-    markPassCheckedIn,
-    resellPass,
-    refundPass,
-    setRoute,
-    pushToast,
-  } = useTixChain();
+const BlockchainVerificationPanel: React.FC<{ pass: PassItem }> = ({ pass }) => {
+  const [summary, setSummary] = useState<ContractSummary | null>(null);
+  const [verifiedData, setVerifiedData] =
+    useState<VerifiedTicketChainData | null>(null);
+  const [txHashInput, setTxHashInput] = useState(pass.txHash || '');
+  const [txLookup, setTxLookup] = useState<OnChainTxLookup | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const [selectedPassId, setSelectedPassId] = useState<string>(
-    passes[0]?.id || ''
-  );
-  const [transferTarget, setTransferTarget] = useState<PassItem | null>(null);
-  const [guestName, setGuestName] = useState('');
-  const [guestEmail, setGuestEmail] = useState('');
-  const [resaleTarget, setResaleTarget] = useState<PassItem | null>(null);
-  const [resalePrice, setResalePrice] = useState('');
-  const [resaleFeedback, setResaleFeedback] = useState<string | null>(null);
-  const [refundTarget, setRefundTarget] = useState<PassItem | null>(null);
-  const [gateSimState, setGateSimState] = useState<
-    'idle' | 'scanning' | 'verified'
-  >('idle');
-
-  const activePass =
-    passes.find((p) => p.id === selectedPassId) || passes[0] || null;
-  const secondaryPasses = passes.filter((p) => p.id !== activePass?.id);
-
-  const handleTriggerGateDemo = () => {
-    if (!activePass) return;
-    setGateSimState('scanning');
-    window.setTimeout(() => {
-      setGateSimState('verified');
-      markPassCheckedIn(activePass.id);
-      pushToast(
-        'Turnstile Unlocked (0.38s)',
-        `Face Pass verified for ${activePass.holderName} at ${activePass.gate}.`,
-        'success'
-      );
-    }, 800);
+  const runVerification = async () => {
+    setLoading(true);
+    try {
+      const [sum, ticket] = await Promise.all([
+        fetchContractSummary(),
+        verifyTicketOnChain(pass.ticketId),
+      ]);
+      setSummary(sum);
+      setVerifiedData(ticket);
+      if (pass.txHash) {
+        const lookup = await lookupTransactionOnChain(pass.txHash);
+        setTxLookup(lookup);
+      }
+    } catch {
+      // Ignore transient errors
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleTransferSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    setTxHashInput(pass.txHash || '');
+    setTxLookup(null);
+    void runVerification();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pass.ticketId, pass.txHash]);
+
+  const handleLookupTx = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!transferTarget || !guestName.trim() || !guestEmail.trim()) return;
-    assignPassGuest(transferTarget.id, guestName.trim(), guestEmail.trim());
-    setTransferTarget(null);
-    setGuestName('');
-    setGuestEmail('');
+    if (!txHashInput.trim()) return;
+    setLoading(true);
+    try {
+      const res = await lookupTransactionOnChain(txHashInput);
+      setTxLookup(res);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="rounded-2xl bg-[#faf9f7] border border-[#e3e2e0] p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h4 className="text-[15px] font-extrabold text-[#1a1c1b]">
+            Blockchain Ticket Verification (Local Testnet)
+          </h4>
+          <p className="text-[12px] text-[#464555]">
+            Checked live on the{' '}
+            <span className="font-semibold">TixChainTicket</span> smart contract
+            {summary?.contractAddress
+              ? ` (${summary.contractAddress.slice(0, 8)}...${summary.contractAddress.slice(-6)})`
+              : ''}
+            .
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={runVerification}
+          disabled={loading}
+          className="px-3.5 py-1.5 rounded-lg bg-[#ffffff] border border-[#c7c4d8] hover:border-[#3525cd] text-[12px] font-bold text-[#1a1c1b] cursor-pointer"
+        >
+          {loading ? 'Checking...' : 'Check Again'}
+        </button>
+      </div>
+
+      {verifiedData && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px] bg-[#ffffff] border border-[#e3e2e0] rounded-xl p-4">
+          <div>
+            <div className="text-[11px] font-bold uppercase text-[#777587]">
+              Is This Ticket Real?
+            </div>
+            <div
+              className={`font-bold ${
+                verifiedData.exists ? 'text-[#006c49]' : 'text-[#ba1a1a]'
+              }`}
+            >
+              {verifiedData.exists
+                ? 'Yes — Recorded On-Chain'
+                : 'No — Not Found'}
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold uppercase text-[#777587]">
+              Entry Status
+            </div>
+            <div
+              className={`font-bold ${
+                verifiedData.status === 'Valid'
+                  ? 'text-[#006c49]'
+                  : 'text-[#ba1a1a]'
+              }`}
+            >
+              {verifiedData.status === 'Valid'
+                ? 'Valid (Unused)'
+                : 'Used (Already Scanned)'}
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold uppercase text-[#777587]">
+              Current Owner ID
+            </div>
+            <div className="font-mono text-[12px] text-[#1a1c1b] truncate">
+              {verifiedData.owner}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="space-y-1.5">
+        <label className="block text-[12px] font-bold text-[#464555]">
+          Transaction Receipt Checker (Optional) — paste any Transaction ID (0x...) from your purchases or transfers to verify which block recorded it:
+        </label>
+        <form onSubmit={handleLookupTx} className="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            value={txHashInput}
+            onChange={(e) => setTxHashInput(e.target.value)}
+            placeholder="0x... (auto-filled with this ticket's receipt ID)"
+            className="flex-1 h-10 px-3 rounded-xl bg-[#ffffff] border border-[#e3e2e0] font-mono text-[12px] focus:border-[#3525cd] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="px-4 h-10 rounded-xl bg-[#3525cd] text-white text-[12px] font-bold cursor-pointer"
+          >
+            Check Receipt
+          </button>
+        </form>
+      </div>
+
+      {txLookup && (
+        <div className="p-3.5 rounded-xl bg-[#ffffff] border border-[#e3e2e0] text-[13px] space-y-1">
+          {txLookup.found ? (
+            <>
+              <div className="font-bold text-[#006c49]">
+                Confirmed in Block #{txLookup.blockNumber}
+              </div>
+              <div className="text-[#1a1c1b]">{txLookup.actionSummary}</div>
+            </>
+          ) : (
+            <div className="text-[#464555]">
+              {txLookup.error || 'Transaction receipt not found.'}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const MyTicketsView: React.FC = () => {
+  const { passes, user, accounts, transferTicket, setRoute } = useTixChain();
+
+  const [verifiedPassId, setVerifiedPassId] = useState<string | null>(null);
+  const [transferPass, setTransferPass] = useState<PassItem | null>(null);
+  const [recipientName, setRecipientName] = useState('');
+  const [recipientEmail, setRecipientEmail] = useState('');
+  const [recipientWallet, setRecipientWallet] = useState('');
+  const [walletLookupNote, setWalletLookupNote] = useState<{
+    found: boolean;
+    text: string;
+  } | null>(null);
+  const [transferError, setTransferError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const openTransferModal = (pass: PassItem) => {
+    setTransferPass(pass);
+    setRecipientName('');
+    setRecipientEmail('');
+    setRecipientWallet('');
+    setWalletLookupNote(null);
+    setTransferError(null);
+  };
+
+  const handleFindRecipientWallet = () => {
+    const cleanEmail = recipientEmail.trim().toLowerCase();
+    setTransferError(null);
+    if (!cleanEmail) {
+      setWalletLookupNote({
+        found: false,
+        text: 'Enter a recipient email address first.',
+      });
+      return;
+    }
+    const matched = accounts.find(
+      (a) => a.email.trim().toLowerCase() === cleanEmail
+    );
+    if (!matched) {
+      setWalletLookupNote({
+        found: false,
+        text: 'No registered account found for that email. You can enter a 0x wallet address manually.',
+      });
+      return;
+    }
+    setRecipientWallet(matched.walletAddress);
+    if (!recipientName.trim()) {
+      setRecipientName(matched.name);
+    }
+    setWalletLookupNote({
+      found: true,
+      text: `Found wallet for ${matched.name} (${matched.email}).`,
+    });
+  };
+
+  const handleTransferSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!transferPass) return;
+    setTransferError(null);
+    setSubmitting(true);
+    const res = await transferTicket({
+      passId: transferPass.id,
+      recipientName,
+      recipientEmail,
+      recipientWallet,
+    });
+    setSubmitting(false);
+    if (res.ok) {
+      setTransferPass(null);
+    } else {
+      setTransferError(res.message);
+    }
   };
 
   if (!user.signedIn) {
     return (
-      <div className="max-w-lg mx-auto px-6 py-20 text-center">
-        <div className="bg-[#ffffff] rounded-3xl p-8 shadow-sm border border-[#efeeec] space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#e2dfff] text-[#3525cd] flex items-center justify-center">
-            <span className="material-symbols-outlined text-[28px]">
-              confirmation_number
-            </span>
-          </div>
-          <h1 className="text-[24px] font-extrabold text-[#1a1c1b]">
-            Sign In to View Your Tickets
-          </h1>
-          <p className="text-[14px] text-[#464555]">
-            Your passes and Face Pass QR codes are protected behind your personal account.
-          </p>
-          <button
-            type="button"
-            onClick={() => setRoute('auth')}
-            className="w-full h-12 rounded-full bg-[#3525cd] text-white font-bold text-[14px]"
-          >
-            Sign In / Create Account
-          </button>
-        </div>
+      <div className="max-w-[680px] mx-auto px-6 py-16 text-center space-y-4">
+        <h1 className="text-[24px] font-extrabold text-[#1a1c1b]">
+          Sign In to View Your Tickets
+        </h1>
+        <button
+          type="button"
+          onClick={() => setRoute('auth')}
+          className="px-6 py-3 rounded-xl bg-[#3525cd] text-white font-bold text-[14px] cursor-pointer"
+        >
+          Go to Sign In
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[1280px] mx-auto px-6 pt-8 pb-16 space-y-8">
-      {/* Celebration Intro Banner */}
-      <div className="bg-gradient-to-r from-[#e2dfff] via-[#ffffff] to-[#6cf8bb]/45 p-7 sm:p-9 rounded-3xl shadow-sm border border-[#efeeec] relative overflow-hidden">
-        <div className="max-w-2xl space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#006c49]">
-            <span className="material-symbols-outlined material-symbols-filled text-[19px]">
-              celebration
-            </span>
-            <span>Official Passes Issued · {passes.length} Active in Vault</span>
-          </div>
-          <h1 className="text-[30px] sm:text-[38px] font-extrabold text-[#1a1c1b] leading-tight">
-            You&apos;re All Set, {user.name.split(' ')[0]}!
+    <div className="max-w-[1040px] mx-auto px-6 py-8 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-[26px] font-extrabold text-[#1a1c1b]">
+            My Tickets
           </h1>
-          <p className="text-[16px] text-[#464555]">
-            Save to Apple or Google Wallet, print a high-contrast paper pass, or
-            walk straight through the turnstile with your Face Pass.
+          <p className="text-[14px] text-[#464555]">
+            Active QR passes, blockchain authenticity verification, and ticket
+            transfers.
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => setRoute('explore')}
+          className="px-4 py-2.5 rounded-xl bg-[#3525cd] text-white font-bold text-[13px] cursor-pointer self-start"
+        >
+          Browse More Events
+        </button>
       </div>
 
-      {/* Pass Switcher Tabs if multiple passes exist */}
-      {passes.length > 1 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-print">
-          {passes.map((p, idx) => {
-            const selected = activePass?.id === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  setSelectedPassId(p.id);
-                  setGateSimState('idle');
-                }}
-                className={`px-4 py-2 rounded-full text-[13px] font-bold shrink-0 transition-colors ${
-                  selected
-                    ? 'bg-[#3525cd] text-white'
-                    : 'bg-[#f4f3f1] text-[#464555] hover:bg-[#e9e8e6]'
-                }`}
-              >
-                Pass {idx + 1}: #{p.securityCode} ({p.status})
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {!activePass ? (
-        <div className="bg-[#ffffff] rounded-2xl p-12 text-center border border-[#efeeec]">
-          <h2 className="text-[22px] font-bold text-[#1a1c1b]">
-            No Passes in Your Vault Yet
-          </h2>
-          <p className="text-[15px] text-[#464555] mt-1">
-            Explore upcoming community concerts and festivals to book your
-            first fair-priced ticket.
+      {passes.length === 0 ? (
+        <div className="bg-[#ffffff] border border-[#e3e2e0] rounded-2xl p-10 text-center space-y-3">
+          <p className="text-[16px] font-bold text-[#1a1c1b]">
+            You do not have any tickets yet
+          </p>
+          <p className="text-[14px] text-[#464555]">
+            Explore published events and purchase a ticket to see your QR pass
+            here.
           </p>
           <button
             type="button"
             onClick={() => setRoute('explore')}
-            className="mt-4 px-6 py-3 rounded-full bg-[#3525cd] text-white font-bold text-[14px]"
+            className="px-5 py-2.5 rounded-xl bg-[#3525cd] text-white font-bold text-[14px] cursor-pointer"
           >
             Explore Events
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT: Scalloped Digital Ticket Stub (7 cols) */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="bg-[#ffffff] rounded-2xl shadow-[0_14px_38px_rgba(40,35,30,0.08)] overflow-hidden border border-[#efeeec]">
-              <div className="h-3 w-full bg-gradient-to-r from-[#3525cd] to-[#006c49]" />
+        <div className="space-y-5">
+          {passes.map((pass) => {
+            const isVerifiedOpen = verifiedPassId === pass.id;
 
-              {/* Top Stub Half */}
-              <div className="p-6 sm:p-8 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-bold">
-                  <span className="text-[#006c49] flex items-center gap-1.5 font-mono">
-                    <span className="material-symbols-outlined text-[17px]">
-                      verified_user
-                    </span>
-                    Token #{activePass.tokenNumber}
-                  </span>
-                  <span className="text-[#464555]">
-                    Status: {activePass.status}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="text-[26px] sm:text-[30px] font-extrabold text-[#1a1c1b] leading-tight">
-                    {activePass.eventTitle}
-                  </h2>
-                  <p className="text-[15px] font-semibold text-[#3525cd] mt-1.5 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[19px]">
-                      calendar_today
-                    </span>
-                    <span>
-                      {activePass.eventDate} · {activePass.venue}
-                    </span>
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="bg-[#f4f3f1] p-3.5 rounded-xl">
-                    <span className="text-[11px] font-semibold text-[#464555] block">
-                      Assigned Gate
-                    </span>
-                    <span className="text-[17px] font-bold text-[#1a1c1b] flex items-center gap-1 mt-0.5">
-                      {activePass.gate}
-                    </span>
-                  </div>
-                  <div className="bg-[#f4f3f1] p-3.5 rounded-xl">
-                    <span className="text-[11px] font-semibold text-[#464555] block">
-                      Viewing Area
-                    </span>
-                    <span className="text-[17px] font-bold text-[#1a1c1b] block mt-0.5">
-                      {activePass.section}
-                    </span>
-                    <span className="text-[12px] text-[#464555]">
-                      {activePass.seatLabel}
-                    </span>
-                  </div>
-                  <div className="bg-[#f4f3f1] p-3.5 rounded-xl">
-                    <span className="text-[11px] font-semibold text-[#464555] block">
-                      Security Code
-                    </span>
-                    <span className="text-[17px] font-bold font-mono text-[#3525cd] block mt-0.5">
-                      {activePass.securityCode}
-                    </span>
-                    <span className="text-[12px] text-[#006c49] font-semibold">
-                      Anti-Scalp Capped
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Scalloped Tear Divider */}
-              <div className="relative w-full h-8 bg-[#f4f3f1] flex items-center px-6">
-                <div className="absolute -left-4 w-8 h-8 rounded-full bg-[#faf9f7]" />
-                <div className="w-full border-t-2 border-dashed border-[#c7c4d8]" />
-                <div className="absolute -right-4 w-8 h-8 rounded-full bg-[#faf9f7]" />
-              </div>
-
-              {/* Bottom Stub Half: Face Pass + Dynamic QR */}
-              <div className="p-6 sm:p-8 bg-[#f4f3f1] space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                  <div className="sm:col-span-7 bg-[#ffffff] p-4 rounded-xl flex items-center gap-4 shadow-xs">
-                    <div className="relative shrink-0">
-                      <img
-                        src={user.avatarUrl}
-                        alt={activePass.assignedGuestName || activePass.holderName}
-                        referrerPolicy="no-referrer"
-                        className="w-18 h-18 rounded-full object-cover"
-                      />
-                      <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#006c49] text-white flex items-center justify-center">
-                        <span className="material-symbols-outlined text-[14px]">
-                          face
-                        </span>
+            return (
+              <div
+                key={pass.id}
+                className="bg-[#ffffff] border border-[#e3e2e0] rounded-2xl p-6 space-y-5"
+              >
+                <div className="flex flex-col md:flex-row gap-6 justify-between">
+                  <div className="flex-1 space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-3 text-[13px]">
+                      <span
+                        className={`font-bold ${
+                          pass.status === 'Valid'
+                            ? 'text-[#006c49]'
+                            : 'text-[#ba1a1a]'
+                        }`}
+                      >
+                        Status: {pass.status}
                       </span>
+                      <span className="text-[#777587]">·</span>
+                      <span className="font-mono text-[#3525cd] font-bold">
+                        {pass.ticketId}
+                      </span>
+                      {pass.usedAt && (
+                        <>
+                          <span className="text-[#777587]">·</span>
+                          <span className="text-[#464555]">
+                            Used at {pass.usedAt}
+                          </span>
+                        </>
+                      )}
                     </div>
-                    <div className="min-w-0">
-                      <span className="text-[11px] font-semibold text-[#777587] block">
-                        Registered Passholder
-                      </span>
-                      <div className="text-[18px] font-bold text-[#1a1c1b] truncate">
-                        {activePass.assignedGuestName || activePass.holderName}
-                      </div>
-                      <div className="text-[12px] font-bold text-[#006c49] mt-0.5">
-                        {activePass.facePassVerified
-                          ? 'Face Pass Ready · Offline Token Matched'
-                          : 'QR Entry Ready · Assign Guest Face Pass'}
-                      </div>
-                      <div className="text-[11px] font-mono text-[#777587] mt-1 truncate">
-                        Polygon: {activePass.polygonTxHash}
-                      </div>
+
+                    <h2 className="text-[20px] font-extrabold text-[#1a1c1b]">
+                      {pass.eventTitle}
+                    </h2>
+                    <div className="text-[14px] text-[#464555]">
+                      {pass.eventDate} · {pass.venue}
+                    </div>
+                    <div className="text-[14px] text-[#1a1c1b] font-semibold">
+                      {pass.tierName} · {pass.seatLabel}
+                    </div>
+                    <div className="text-[12px] text-[#777587] font-mono">
+                      Holder: {pass.holderName} · Wallet: {pass.ownerWallet}
+                    </div>
+
+                    <div className="pt-2 flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVerifiedPassId(isVerifiedOpen ? null : pass.id)
+                        }
+                        className="px-4 py-2 rounded-xl border border-[#c7c4d8] hover:border-[#3525cd] bg-[#ffffff] text-[13px] font-bold text-[#1a1c1b] cursor-pointer"
+                      >
+                        {isVerifiedOpen
+                          ? 'Hide Blockchain Verification'
+                          : 'Verify on Blockchain'}
+                      </button>
+
+                      {pass.status === 'Valid' && (
+                        <button
+                          type="button"
+                          onClick={() => openTransferModal(pass)}
+                          className="px-4 py-2 rounded-xl bg-[#efeeec] hover:bg-[#e2dfff] text-[13px] font-bold text-[#1a1c1b] cursor-pointer"
+                        >
+                          Transfer
+                        </button>
+                      )}
                     </div>
                   </div>
 
-                  <div className="sm:col-span-5 bg-[#ffffff] p-4 rounded-xl flex items-center justify-center shadow-xs">
+                  <div className="shrink-0 flex flex-col items-center justify-center bg-[#faf9f7] border border-[#e3e2e0] rounded-xl p-4">
                     <DynamicQRCode
-                      seed={`${activePass.tokenNumber}-${activePass.polygonTxHash}`}
-                      size={110}
+                      seed={`${pass.ticketId}-${pass.ownerWallet}`}
+                      size={112}
+                      showCountdown={pass.status === 'Valid'}
+                      label={pass.ticketId}
                     />
                   </div>
                 </div>
 
-                {/* Offline Guarantee Notice */}
-                <div className="bg-[#ffddb8]/45 p-4 rounded-xl flex items-start gap-3 text-[#2a1700]">
-                  <span className="material-symbols-outlined text-[#684000] text-[22px] shrink-0 mt-0.5">
-                    wifi_off
-                  </span>
-                  <div className="text-[13px] leading-snug">
-                    <strong className="block text-[#684000]">
-                      No Internet at the Venue? No Problem!
-                    </strong>
-                    Both your Face Pass hash and offline rotating QR token are
-                    cached locally on your device and venue turnstiles.
-                  </div>
-                </div>
+                {isVerifiedOpen && <BlockchainVerificationPanel pass={pass} />}
               </div>
-            </div>
-
-            {/* Other Passes in Vault */}
-            {secondaryPasses.map((sp) => (
-              <div
-                key={sp.id}
-                className="bg-[#ffffff] p-5 rounded-2xl border border-[#efeeec] flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-11 h-11 rounded-full bg-[#e2dfff] text-[#3525cd] flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-[21px]">
-                      confirmation_number
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[16px] font-bold text-[#1a1c1b] truncate">
-                      {sp.tierName} · #{sp.securityCode}
-                    </div>
-                    <p className="text-[13px] text-[#464555] truncate">
-                      {sp.assignedGuestName
-                        ? `Assigned to ${sp.assignedGuestName} (${sp.assignedGuestEmail})`
-                        : `Unassigned Guest Pass · ${sp.gate} · ${sp.seatLabel}`}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPassId(sp.id)}
-                    className="px-3.5 py-2 rounded-full bg-[#f4f3f1] text-[#1a1c1b] text-[13px] font-semibold hover:bg-[#e9e8e6]"
-                  >
-                    Inspect Stub
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTransferTarget(sp)}
-                    className="px-4 py-2 rounded-full bg-[#3525cd] text-white text-[13px] font-bold hover:bg-[#4f46e5] flex items-center gap-1.5"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">
-                      send
-                    </span>
-                    <span>
-                      {sp.assignedGuestName ? 'Reassign' : 'Assign Guest'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* RIGHT: Pass Actions & Gate Check-In Preview (5 cols) */}
-          <div className="lg:col-span-5 space-y-5 no-print">
-            {/* Pass Actions */}
-            <div className="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#efeeec] space-y-4">
-              <h3 className="text-[19px] font-bold text-[#1a1c1b]">
-                Pass Actions
-              </h3>
-              <div className="space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => markPassAddedToWallet(activePass.id)}
-                  className="w-full h-13 px-5 rounded-full bg-[#1a1c1b] hover:opacity-90 text-white font-bold text-[14px] flex items-center justify-center gap-2 transition-all"
-                >
-                  <span className="material-symbols-outlined text-[20px]">
-                    account_balance_wallet
-                  </span>
-                  <span>
-                    {activePass.addedToWallet
-                      ? 'Saved in Apple / Google Wallet'
-                      : 'Add to Apple Wallet / Google Wallet'}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="w-full h-13 px-5 rounded-full bg-[#e9e8e6] hover:bg-[#e3e2e0] text-[#1a1c1b] font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[20px]">
-                    print
-                  </span>
-                  <span>Print Friendly Paper Pass</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setTransferTarget(activePass)}
-                  className="w-full h-13 px-5 rounded-full bg-[#e2dfff] hover:bg-[#c3c0ff] text-[#0f0069] font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[20px]">
-                    card_giftcard
-                  </span>
-                  <span>Send Pass to a Friend ($0.00 Fee)</span>
-                </button>
-
-                {activePass.status !== 'Checked In' && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setResaleTarget(activePass);
-                        setResalePrice(String(activePass.pricePaid));
-                        setResaleFeedback(null);
-                      }}
-                      className="h-11 px-4 rounded-full bg-[#f4f3f1] hover:bg-[#e9e8e6] text-[#1a1c1b] font-bold text-[13px] flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px] text-[#006c49]">
-                        sell
-                      </span>
-                      <span>Fair Resale</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRefundTarget(activePass)}
-                      className="h-11 px-4 rounded-full bg-[#ffdad6]/60 hover:bg-[#ffdad6] text-[#93000a] font-bold text-[13px] flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-[18px]">
-                        currency_exchange
-                      </span>
-                      <span>100% Refund</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Interactive Gate Check-In Simulator */}
-            <div className="bg-[#ffffff] p-6 rounded-2xl shadow-sm border border-[#efeeec] space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-[19px] font-bold text-[#1a1c1b]">
-                  Gate Check-in Preview
-                </h3>
-                <span className="text-[12px] font-bold text-[#006c49]">
-                  1-Sec Turnstile Demo
-                </span>
-              </div>
-              <p className="text-[14px] text-[#464555]">
-                Preview how fast your Face Pass unlocks the venue turnstile on
-                arrival.
-              </p>
-
-              <div className="bg-[#2f3130] text-[#f1f1ef] p-6 rounded-2xl min-h-[170px] flex flex-col items-center justify-center text-center">
-                {gateSimState === 'idle' && (
-                  <div className="space-y-2">
-                    <div className="w-13 h-13 mx-auto rounded-full bg-white/10 flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[28px]">
-                        videocam
-                      </span>
-                    </div>
-                    <div className="text-[15px] font-bold">
-                      {activePass.gate} Camera Standing By
-                    </div>
-                    <div className="text-[12px] text-[#dadad8]">
-                      Ready to welcome {activePass.holderName}
-                    </div>
-                  </div>
-                )}
-
-                {gateSimState === 'scanning' && (
-                  <div className="space-y-2">
-                    <div className="w-13 h-13 mx-auto rounded-full bg-[#3525cd] flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[28px]">
-                        face
-                      </span>
-                    </div>
-                    <div className="text-[15px] font-bold text-[#c3c0ff]">
-                      Matching Local Enclave Hash...
-                    </div>
-                  </div>
-                )}
-
-                {gateSimState === 'verified' && (
-                  <div className="space-y-2">
-                    <div className="w-14 h-14 mx-auto rounded-full bg-[#6ffbbe] text-[#002113] flex items-center justify-center">
-                      <span className="material-symbols-outlined material-symbols-filled text-[32px]">
-                        check_circle
-                      </span>
-                    </div>
-                    <div className="text-[17px] font-bold text-[#6ffbbe]">
-                      Smile Verified! Turnstile Unlocked
-                    </div>
-                    <div className="text-[12px] text-[#dadad8]">
-                      0.38s Match · Welcome to {activePass.venue}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleTriggerGateDemo}
-                className="w-full h-12 rounded-full bg-[#006c49] hover:bg-[#00714d] text-white font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
-              >
-                <span className="material-symbols-outlined text-[19px]">
-                  sensors
-                </span>
-                <span>Simulate Turnstile Entry</span>
-              </button>
-            </div>
-
-            {/* Event Day 3-Step Guide & Greeter Escort */}
-            <div className="bg-[#f4f3f1] p-6 rounded-2xl space-y-4">
-              <h3 className="text-[17px] font-bold text-[#1a1c1b]">
-                3-Step Event Day Guide
-              </h3>
-              <ol className="space-y-2.5 text-[13px] text-[#464555]">
-                <li>
-                  <strong className="text-[#1a1c1b]">1. Arrive Relaxed:</strong>{' '}
-                  Head toward {activePass.gate} using flat paved walkways.
-                </li>
-                <li>
-                  <strong className="text-[#1a1c1b]">
-                    2. Look or Tap:
-                  </strong>{' '}
-                  Glance at the green Face Pass lane or flash your rotating QR.
-                </li>
-                <li>
-                  <strong className="text-[#1a1c1b]">
-                    3. Enjoy the Show:
-                  </strong>{' '}
-                  Companion ushers are stationed at every aisle.
-                </li>
-              </ol>
-              <button
-                type="button"
-                onClick={() =>
-                  pushToast(
-                    'Greeter Escort Requested',
-                    `Accessible hospitality escort scheduled at ${activePass.gate}.`,
-                    'info'
-                  )
-                }
-                className="w-full h-11 rounded-full bg-[#ffffff] text-[#3525cd] font-bold text-[13px] shadow-xs hover:bg-[#e2dfff] transition-colors"
-              >
-                Request Accessible Greeter Escort
-              </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
       )}
 
-      {activePass && <BlockchainTrackerPanel pass={activePass} />}
-
-      {/* Free Friend Transfer Modal */}
-      {transferTarget && (
-        <div
-          className="fixed inset-0 z-50 bg-[#1a1c1b]/55 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
+      {transferPass && (
+        <div className="fixed inset-0 z-50 bg-[#1a1c1b]/50 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleTransferSubmit}
-            className="bg-[#ffffff] rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4"
+            className="bg-[#ffffff] border border-[#e3e2e0] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-[20px] font-bold text-[#1a1c1b]">
-                Free Friend Transfer ($0.00)
+              <h3 className="text-[18px] font-extrabold text-[#1a1c1b]">
+                Transfer Ticket {transferPass.ticketId}
               </h3>
               <button
                 type="button"
-                onClick={() => setTransferTarget(null)}
-                className="p-1.5 rounded-full hover:bg-[#f4f3f1]"
+                onClick={() => setTransferPass(null)}
+                className="text-[#464555] cursor-pointer"
               >
                 <span className="material-symbols-outlined">close</span>
               </button>
             </div>
+
             <p className="text-[13px] text-[#464555]">
-              Assign pass <strong>#{transferTarget.securityCode}</strong> (
-              {transferTarget.tierName}) directly to a friend or family member.
-              Anti-scalp rules prevent any markup.
+              Ownership transfers execute on the TixChainTicket smart contract
+              and update the ticket owner on-chain.
             </p>
+
+            {transferError && (
+              <div className="p-3 rounded-xl bg-[#ffdad6] text-[#93000a] text-[13px] font-semibold">
+                {transferError}
+              </div>
+            )}
+
             <div>
               <label className="block text-[12px] font-bold text-[#1a1c1b] mb-1">
                 Recipient Full Name
@@ -562,203 +425,70 @@ export const MyTicketsView: React.FC = () => {
               <input
                 type="text"
                 required
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Jamie Taylor"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#f4f3f1] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#3525cd]"
+                value={recipientName}
+                onChange={(e) => setRecipientName(e.target.value)}
+                placeholder="Jordan Lee"
+                className="w-full h-10 px-3 rounded-xl bg-[#f4f3f1] border border-[#e3e2e0] text-[14px]"
               />
             </div>
+
             <div>
               <label className="block text-[12px] font-bold text-[#1a1c1b] mb-1">
                 Recipient Email
               </label>
-              <input
-                type="email"
-                required
-                value={guestEmail}
-                onChange={(e) => setGuestEmail(e.target.value)}
-                placeholder="jamie@example.com"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#f4f3f1] text-[14px] focus:outline-none focus:ring-2 focus:ring-[#3525cd]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full h-12 rounded-full bg-[#3525cd] hover:bg-[#4f46e5] text-white font-bold text-[15px]"
-            >
-              Confirm Free Pass Transfer
-            </button>
-          </form>
-        </div>
-      )}
-
-      {/* Fair Resale (Anti-Scalp Cap) Modal */}
-      {resaleTarget && (() => {
-        const ev = events.find((e) => e.id === resaleTarget.eventId);
-        const capPct = ev?.resaleCapPercent ?? 10;
-        const maxAllowed =
-          Math.round(resaleTarget.pricePaid * (1 + capPct / 100) * 100) / 100;
-        const parsedAsking = Number(resalePrice) || 0;
-        const exceedsCap =
-          (ev?.enforceCeiling ?? true) && parsedAsking > maxAllowed;
-
-        return (
-          <div
-            className="fixed inset-0 z-50 bg-[#1a1c1b]/55 backdrop-blur-sm flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-          >
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const res = resellPass(resaleTarget.id, Number(resalePrice));
-                if (res.ok) {
-                  setResaleTarget(null);
-                  setResaleFeedback(null);
-                } else {
-                  setResaleFeedback(res.message);
-                }
-              }}
-              className="bg-[#ffffff] rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="text-[20px] font-bold text-[#1a1c1b]">
-                  Fair Resale Marketplace
-                </h3>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  required
+                  value={recipientEmail}
+                  onChange={(e) => {
+                    setRecipientEmail(e.target.value);
+                    setWalletLookupNote(null);
+                  }}
+                  placeholder="jordan@tixchain.io"
+                  className="flex-1 h-10 px-3 rounded-xl bg-[#f4f3f1] border border-[#e3e2e0] text-[14px]"
+                />
                 <button
                   type="button"
-                  onClick={() => setResaleTarget(null)}
-                  className="p-1.5 rounded-full hover:bg-[#f4f3f1]"
+                  onClick={handleFindRecipientWallet}
+                  className="px-3.5 h-10 rounded-xl border border-[#c7c4d8] hover:border-[#3525cd] bg-[#ffffff] text-[12px] font-bold text-[#1a1c1b] cursor-pointer shrink-0"
                 >
-                  <span className="material-symbols-outlined">close</span>
+                  Find Wallet
                 </button>
               </div>
-
-              <div className="p-3.5 rounded-2xl bg-[#f4f3f1] text-[13px] space-y-1">
-                <div className="flex justify-between">
-                  <span className="text-[#464555]">Original Face Value:</span>
-                  <strong className="tabular-nums">
-                    ${resaleTarget.pricePaid.toFixed(2)} USD
-                  </strong>
-                </div>
-                <div className="flex justify-between text-[#006c49]">
-                  <span>Smart Contract Ceiling (+{capPct}%):</span>
-                  <strong className="tabular-nums">
-                    ${maxAllowed.toFixed(2)} Max
-                  </strong>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-bold text-[#1a1c1b] mb-1">
-                  Your Asking Price (USD)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min={1}
-                  required
-                  value={resalePrice}
-                  onChange={(e) => {
-                    setResalePrice(e.target.value);
-                    setResaleFeedback(null);
-                  }}
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#f4f3f1] text-[15px] font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-[#3525cd]"
-                />
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setResalePrice(String(resaleTarget.pricePaid));
-                      setResaleFeedback(null);
-                    }}
-                    className="px-2.5 py-1 rounded-lg bg-[#efeeec] text-[11px] font-bold text-[#1a1c1b]"
-                  >
-                    Face Value (${resaleTarget.pricePaid})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setResalePrice(String(maxAllowed));
-                      setResaleFeedback(null);
-                    }}
-                    className="px-2.5 py-1 rounded-lg bg-[#e2dfff] text-[11px] font-bold text-[#0f0069]"
-                  >
-                    Max Cap (${maxAllowed})
-                  </button>
-                </div>
-              </div>
-
-              {(exceedsCap || resaleFeedback) && (
-                <div className="p-3 rounded-xl bg-[#ffdad6] text-[#93000a] text-[12px] font-semibold">
-                  {resaleFeedback ||
-                    `Warning: $${parsedAsking.toFixed(
-                      2
-                    )} exceeds the +${capPct}% anti-scalp limit ($${maxAllowed.toFixed(
-                      2
-                    )}). Listing will be blocked by the smart contract.`}
-                </div>
+              {walletLookupNote && (
+                <p
+                  className={`mt-1.5 text-[12px] font-semibold ${
+                    walletLookupNote.found ? 'text-[#006c49]' : 'text-[#885500]'
+                  }`}
+                >
+                  {walletLookupNote.text}
+                </p>
               )}
-
-              <button
-                type="submit"
-                className="w-full h-12 rounded-full bg-[#3525cd] hover:bg-[#4f46e5] text-white font-bold text-[15px]"
-              >
-                List Pass at ${Number(resalePrice || 0).toFixed(2)} USD
-              </button>
-            </form>
-          </div>
-        );
-      })()}
-
-      {/* 100% Refund Confirmation Modal */}
-      {refundTarget && (
-        <div
-          className="fixed inset-0 z-50 bg-[#1a1c1b]/55 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-[#ffffff] rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[20px] font-bold text-[#1a1c1b]">
-                Request 100% Face-Value Refund
-              </h3>
-              <button
-                type="button"
-                onClick={() => setRefundTarget(null)}
-                className="p-1.5 rounded-full hover:bg-[#f4f3f1]"
-              >
-                <span className="material-symbols-outlined">close</span>
-              </button>
             </div>
-            <p className="text-[14px] text-[#464555] leading-relaxed">
-              Cancel pass <strong>#{refundTarget.securityCode}</strong> (
-              {refundTarget.tierName}) and refund{' '}
-              <strong className="text-[#006c49]">
-                ${refundTarget.pricePaid.toFixed(2)} USD
-              </strong>{' '}
-              back to your original fiat payment method? Your seat returns to
-              verified primary inventory immediately.
-            </p>
-            <div className="flex gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setRefundTarget(null)}
-                className="flex-1 h-11 rounded-full bg-[#efeeec] text-[#1a1c1b] font-bold text-[14px]"
-              >
-                Keep Pass
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  refundPass(refundTarget.id);
-                  setRefundTarget(null);
-                }}
-                className="flex-1 h-11 rounded-full bg-[#ba1a1a] hover:bg-[#93000a] text-white font-bold text-[14px]"
-              >
-                Confirm Refund
-              </button>
+
+            <div>
+              <label className="block text-[12px] font-bold text-[#1a1c1b] mb-1">
+                Recipient Wallet Address
+              </label>
+              <input
+                type="text"
+                required
+                value={recipientWallet}
+                onChange={(e) => setRecipientWallet(e.target.value)}
+                placeholder="Click Find Wallet above or paste 0x..."
+                className="w-full h-10 px-3 rounded-xl bg-[#f4f3f1] border border-[#e3e2e0] font-mono text-[12px]"
+              />
             </div>
-          </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full h-11 rounded-xl bg-[#3525cd] hover:bg-[#4f46e5] text-white font-bold text-[14px] cursor-pointer"
+            >
+              {submitting ? 'Submitting to Contract...' : 'Confirm On-Chain Transfer'}
+            </button>
+          </form>
         </div>
       )}
     </div>
